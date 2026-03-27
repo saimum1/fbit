@@ -1,0 +1,124 @@
+<div class="flex flex-col gap-6 p-4 rounded-lg shadow border border-gray-200">
+
+  <!-- Top Bar: Project Filter + Create Role -->
+  <div class="flex justify-between items-center flex-wrap gap-4 mb-4">
+    <p-select
+      [options]="projectFilterOptions"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Filter by Project"
+      [(ngModel)]="selectedProjectFilter"  
+      (onChange)="applyProjectFilter()"
+      class="w-60"
+    ></p-select>
+
+    <button
+      pButton
+      pRipple
+      label="Create New Role"
+      icon="pi pi-plus"
+      class="p-button-success"
+      (click)="openRolePopup()"
+    ></button>
+  </div>
+
+  <!-- Roles Table -->
+  <p-table
+    [value]="roles"
+    [paginator]="true"
+    [rows]="10"
+    [rowsPerPageOptions]="[10, 25, 50]"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords}"
+    [responsiveLayout]="'scroll'"
+    [loading]="showLoader"
+    styleClass="p-datatable-sm p-datatable-striped"
+  >
+    <!-- Table Header -->
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Role ID</th>
+        <th>Role Name</th>
+        <th>Short Name</th>
+        <th>Description</th>
+        <th>Created At</th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+
+    <!-- Table Body -->
+    <ng-template pTemplate="body" let-role>
+      <tr>
+        <td>{{ role.id }}</td>
+        <td>{{ role.roleName }}</td>
+        <td>{{ role.shortName }}</td>
+        <td>{{ role.description }}</td>
+        <td>{{ role.createdAt | date:'medium' }}</td>
+        <td style="position: relative;">
+          <p-select
+          
+                [(ngModel)]="selectedoptions"
+            [options]="[
+              { label: 'Select Action', value: '' },
+              { label: 'Edit', value: 'edit' },
+              { label: 'Delete', value: 'delete' }
+            ]"
+              appendTo="body"
+            placeholder="Actions"
+            (onChange)="onAction($event.value, role )"
+          ></p-select>
+        </td>
+      </tr>
+    </ng-template>
+
+    <!-- Empty Table -->
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="6" class="text-center text-500 py-4">
+          <ng-container *ngIf="showLoader; else noRoles">
+            <app-csloader></app-csloader>
+          </ng-container>
+          <ng-template #noRoles>
+            No roles available.
+          </ng-template>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <!-- Modal for Create/Edit Role -->
+  <p-dialog
+    header="{{ selectedRole ? 'Update Role' : 'Create Role' }}"
+    [(visible)]="showRolePopup"
+    [modal]="true"
+    [style]="{ width: '90vw', height: '90vh' }"
+    [closable]="true"
+    (onHide)="closePopup()"
+  >
+  
+    <app-createrole
+      [selectedRole]="selectedRole"
+      (onSaved)="reloadRoles()"
+      (onClose)="closePopup()"
+    ></app-createrole>
+    
+  </p-dialog>
+
+</div>
+
+<p-confirmDialog appendTo="body"></p-confirmDialog>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,60 @@
+.form-container {
+  padding: 1rem;
+}
+
+.custom-grid-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  
+  .grid-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr; // 2 Columns
+    gap: 1.5rem;
+
+    // On mobile, make it 1 column
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .full-width {
+    grid-column: 1 / -1; // Span full width
+  }
+
+  .button-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 1rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+
+    label {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+  }
+
+  // Make inputs consistent height
+  :host ::ng-deep .p-select, 
+  :host ::ng-deep .p-inputtext {
+    height: 42px;
+    font-size: 1rem;
+    border-radius: 4px;
+  }
+}
+
+
+
+
+
+
+
+

@@ -1,0 +1,197 @@
+
+<div class="card">
+    <p-table
+        #dt
+        [value]="yarnnoclist"
+        [paginator]="true"
+        [rows]="10"
+        styleClass="p-datatable-sm p-datatable-striped bg-transparent"
+        [showCurrentPageReport]="true"
+        responsiveLayout="scroll"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+        [rowsPerPageOptions]="[10, 25, 50]"
+        [globalFilterFields]="[
+        'compId',
+        'repairId',
+        'crDt',
+        'aging',
+        'isReceived'
+      ]"
+    >
+        <!-- Table Header -->
+
+        <ng-template #caption>
+            <div class="flex flex-wrap gap-2 items-center justify-start mb-2">
+                <!-- Global Search -->
+                <p-icon-field class="w-full sm:w-80">
+                    <p-inputicon class="pi pi-search" />
+                    <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search style..." class="w-full" />
+                </p-icon-field>
+
+                <!-- From Date -->
+                <p-datepicker [(ngModel)]="fromDate" placeholder="From date" (onSelect)="filterByDateRange()" showIcon></p-datepicker>
+
+                <!-- To Date -->
+                <p-datepicker [(ngModel)]="toDate" placeholder="To date" (onSelect)="filterByDateRange()" showIcon></p-datepicker>
+
+
+                <div class="field">
+                    <p-select [(ngModel)]="selectedStatus" [options]="statusOptions" optionLabel="label" optionValue="value" filter="true" placeholder="All Status" class="w-full" (onChange)="applyDropdownFilters()" />
+
+                </div>
+
+            
+
+                <!-- Clear Filters -->
+                <p-button pButton icon="pi pi-trash" label="Clear Filters" severity="danger" (click)="clearFilters()"></p-button>
+            </div>
+        </ng-template>
+
+        <ng-template #header>
+            <tr>
+                <!-- <th style="width: 40px"></th> -->
+                <th pSortableColumn="compId">Sl<p-sortIcon></p-sortIcon></th>
+                <th>Buyer</th>
+                <th>Style</th>
+                <th>Product</th>
+                <th>Created Date</th>
+                <th>Pending time <p-sortIcon></p-sortIcon></th>
+                <th>Knitt start date <p-sortIcon></p-sortIcon></th>
+                <th>EX factory date <p-sortIcon></p-sortIcon></th>
+                <!-- <th>NOC Status</th> -->
+                <th>Action</th>
+                <th>Approval Status</th>
+            </tr>
+        </ng-template>
+
+        <ng-template #body let-noc let-i="rowIndex">
+           <tr class="hover:bg-50">
+                   <!--   <td class="px-2 text-center  " (click)="toggleSpare(repair)">
+                    <span *ngIf="repair.spareParts?.length > 0" class="flex items-center ml-1 text-xs text-600 font-semibold text-900 cursor-pointer bg-blue-200  py-1 px-2 rounded-full"> ({{ repair.spareParts.length }})
+                    <i *ngIf="repair.spareParts?.length > 0" class="pi " [ngClass]="repair.__expanded ? 'pi-chevron-down' : 'pi-chevron-right'"  style="cursor: pointer"></i> </span>
+                </td> -->
+
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ i + 1 }}.</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ noc.BuyerName }}</td>
+
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ noc.StlCode }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ noc.Style }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ noc.RequisitionDate | date:'dd/MM/yyyy'  }}</td>
+
+                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ noc.aging }}</td>
+                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ noc.KnittStartDate | date:'dd/MM/yyyy' }}</td>
+                 <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ noc.ExftyNew | date:'dd/MM/yyyy' }}</td>
+                <!-- <td class="px-6 py-4 whitespace-nowrap text-sm text-red-600">{{ noc.NocStatus || 'N/A' }}</td> -->
+                <td class="px-6 py-4 whitespace-nowrap text-sm ">
+                  @if(noc.NocStatus === 'PENDING'){
+                             <button
+                      (click)="editNoc(noc)"
+                      pButton
+                      severity="secondary"
+                      size="small"
+                      icon="pi pi-pencil"
+                      class="p-button-sm p-button ml-4"
+                      title="Edit"
+                    ></button>
+                  } 
+                </td>
+
+                   <td class="px-6 py-4 whitespace-nowrap text-sm ">
+                    @if(approvalType === 'DGM_TECH' || approvalType === 'YC' ){
+
+                    
+                          @if(noc[approvalTypeColumn] === 'APPROVED'){
+                     <span class="text-green-600">Approved</span>
+                      }
+                        @if(noc[approvalTypeColumn] !== 'APPROVED'){
+                        <p-select  
+                            [disabled]="noc[approvalTypeColumn] === 'APPROVED'"
+                            [(ngModel)]="noc[approvalTypeColumn]"
+                            [options]="statusOptions" 
+                            optionLabel="label" optionValue="value"
+                            placeholder="All Status"
+                            appendTo="body"
+                            class="w-full" (onChange)="updateNocStatus(noc)" />
+                        }
+                    }@else{
+                        <span class="text--600" 
+                        [style.color]="noc.NocId && noc.waitingColor">{{noc.NocId ?  noc.waitingFor : 'N/A'}}</span>
+                    }
+
+                    
+
+
+
+                     <!-- <p-select  
+                      
+                        [(ngModel)]="noc[approvalTypeColumn]"
+                        [options]="statusOptions" 
+                        optionLabel="label" optionValue="value"
+                        placeholder="All Status"
+                        appendTo="body"
+                        class="w-full" (onChange)="updateNocStatus(noc)" /> -->
+                   
+                </td>
+            </tr>
+
+            <!-- Nested Spare Parts -->
+            <!-- <tr *ngIf="repair.__expanded && repair.spareParts?.length > 0" class="sp-expand-row">
+                <td colspan="7" class="px-6 py-2">
+                    <div class="bg-50 p-3 rounded-lg">
+                        <h6 class="text-xs font-semibold mb-2">Spare Parts</h6>
+                        <table class="min-w-full border">
+                            <thead class="bg-200 border-b border-gray-300">
+                                <tr>
+                                    <th class="px-3 py-1 text-left text-xs font-medium text-700 uppercase">Part Name</th>
+                                    <th class="px-3 py-1 text-left text-xs font-medium text-700 uppercase">Part ID</th>
+                                    <th class="px-3 py-1 text-left text-xs font-medium text-700 uppercase">Quantity</th>
+                                    <th class="px-3 py-1 text-left text-xs font-medium text-700 uppercase">Info</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let sp of repair.spareParts" class="hover:bg-100">
+                                    <td class="px-3 py-1 text-sm text-900">{{ sp.partsName }}</td>
+                                    <td class="px-3 py-1 text-sm text-900">{{ sp.partId }}</td>
+                                    <td class="px-3 py-1 text-sm text-900">{{ sp.qty }}</td>
+
+                                    <td class="px-3 py-1 text-sm">
+                                        <i class="pi pi-exclamation-circle text-blue-600 cursor-pointer text-lg" title="View Part Details" (click)="openPartPopup(sp)"></i>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </td>
+            </tr> -->
+      
+        </ng-template>
+    </p-table>
+</div>
+
+
+<p-confirmDialog appendTo="body"></p-confirmDialog>
+
+
+<p-dialog
+  header="Noc Form"
+  [(visible)]="nocformdialog"
+  [modal]="true"
+  appendTo="body"
+  [style]="{ width: '80vw',height:'100vh' }"
+  [breakpoints]="{ '960px': '95vw' }"
+  [draggable]="false"
+  [resizable]="true"
+  (onHide)="closeDialog()"
+  >
+
+  <app-nocform
+    [selecteditem]="selectedNoc"
+    (saved)="onFormSaved()">
+  </app-nocform>
+
+
+
+
+
+
+</p-dialog>

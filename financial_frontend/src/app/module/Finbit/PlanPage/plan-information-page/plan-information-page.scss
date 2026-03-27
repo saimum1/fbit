@@ -1,0 +1,137 @@
+/* Window background */
+.erp-window {
+  width: 100%;
+  height: 100vh;
+  background: #d6d6d6;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+/* Tabs */
+.erp-tabs {
+  display: flex;
+  padding-left: 10px;
+  padding-top: 5px;
+}
+
+.erp-tab {
+  background: #cfcfcf;
+  padding: 6px 18px;
+  border: 1px solid #8c8c8c;
+  border-bottom: none;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.erp-tab.active {
+  background: #21a038;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* Body */
+.erp-body {
+  background: #d6d6d6;
+  border-top: 1px solid #8c8c8c;
+  padding: 20px 35px;
+}
+
+/* Rows */
+.form-row {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 18px;
+}
+
+.align-end {
+  align-items: flex-end;
+}
+
+/* Fields */
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-field label {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+/* Compact PrimeNG input override */
+:host ::ng-deep .p-inputtext {
+  height: 24px !important;
+  font-size: 12px !important;
+  padding: 2px 6px !important;
+}
+
+/* Dropdown compact */
+:host ::ng-deep .erp-dropdown .p-dropdown {
+  height: 24px !important;
+  font-size: 12px !important;
+}
+
+:host ::ng-deep .erp-dropdown .p-dropdown-label {
+  padding: 2px 6px !important;
+}
+
+/* Sizes */
+.large .p-inputtext {
+  width: 320px;
+}
+
+.small .p-inputtext,
+.small .p-dropdown {
+  width: 150px;
+}
+
+.medium .p-inputtext {
+  width: 220px;
+}
+
+.tiny .p-inputtext {
+  width: 60px;
+}
+
+/* Radio */
+.radio-row {
+  display: flex;
+  gap: 40px;
+  margin-top: 10px;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+/* Logo */
+.logo-section {
+  margin-top: 15px;
+}
+
+.logo-box {
+  width: 180px;
+  height: 110px;
+  border: 1px solid #7a7a7a;
+  background: #e3e3e3;
+  margin-top: 6px;
+}
+
+/* OK button */
+.erp-ok-btn {
+  margin-top: 25px;
+  width: 70px !important;
+  height: 28px !important;
+  font-size: 12px !important;
+}
+
+:host ::ng-deep .p-radiobutton-box.p-highlight {
+  border-color: #22c55e !important;
+  background: #22c55e !important;
+}
+
+
+
+

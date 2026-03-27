@@ -1,0 +1,198 @@
+<div class="card">
+  <!-- Register / Update Dialog -->
+  <p-dialog
+    (onHide)="handleDialogClose()"
+    header="{{ selectedusers ? 'Update User' : 'Create User' }}"
+    [(visible)]="showRegisterPopup"
+    [modal]="true"
+    [style]="{ width: '60vw' }"
+    [closable]="true">
+
+    <app-registeruser
+      (onSaved)="reloadUsers()"
+      (onClose)="closePopup()"
+      [selectedata]="selectedusers">
+    </app-registeruser>
+
+  </p-dialog>
+
+  <!-- User Table -->
+  <p-table
+    #dt
+    [value]="users"
+    [paginator]="true"
+    [rows]="10"
+    styleClass="p-datatable-sm"
+    responsiveLayout="scroll"
+    [rowsPerPageOptions]="[10, 25, 50]"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+    [showCurrentPageReport]="true"
+    [globalFilterFields]="['userCode','fullName','email','roleId']">
+
+    <!-- Caption (Search) -->
+    <ng-template #caption>
+      <div class="flex justify-between items-center flex-wrap gap-2 mb-2">
+
+      <div class="flex items-center gap-2">
+        <p-icon-field class="w-full sm:w-80">
+          <input
+            pInputText
+            type="text"
+            style="padding: .5rem; border: 1px solid rgba(0, 0, 255, 0.222);border-radius: 6px;"
+            (input)="onGlobalFilter(dt, $event)"
+            placeholder="Search user..."
+            class="w-full" />
+
+                
+          </p-icon-field>
+
+          <p-select
+            *ngIf="usertype === 'SUPER_ADMIN' "
+            [options]="projects"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select Project"
+            class="w-64"
+            filter="true"
+            [(ngModel)]="selectedProjectId"
+            (onChange)="onProjectChange($event)">
+          </p-select>
+
+          <p-button
+            *ngIf="usertype === 'SUPER_ADMIN' "
+
+            pRipple
+            label="Refresh"
+            icon="pi pi-refresh"
+            (click)="reloadUsers()">
+          </p-button>
+ </div>
+    
+
+
+          <button
+            pButton
+            pRipple
+            label="Register User"
+            icon="pi pi-plus"
+            (click)="openRegister()">
+          </button>
+
+        </div>
+
+
+
+      </ng-template>
+
+      <!-- Header -->
+      <ng-template #header>
+        <tr>
+          <th >
+            Sl
+
+          </th>
+          <th pSortableColumn="userCode">
+            User Code
+            <p-sortIcon field="userCode"></p-sortIcon>
+          </th>
+          <th pSortableColumn="fullName">
+            Full Name
+            <p-sortIcon field="fullName"></p-sortIcon>
+          </th>
+          <th pSortableColumn="email">
+            Email
+            <p-sortIcon field="email"></p-sortIcon>
+          </th>
+          <th>Phone</th>
+          <th>Photo</th>
+          <th pSortableColumn="roleId">
+            Role Id
+            <p-sortIcon field="roleId"></p-sortIcon>
+          </th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+
+      <!-- Body -->
+      <ng-template #body let-item let-i="rowIndex">
+        <tr class="hover:bg-gray-50">
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
+            {{ i + 1 }}.
+          </td>
+
+
+          <!-- User Code + Status -->
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
+            <div class="flex items-center gap-2">
+              <span
+                pTooltip="{{ item.isActive ? 'Active user' : 'Inactive user' }}"
+                tooltipPosition="top"
+                class="w-3 h-3 rounded-full"
+                            [ngClass]="{
+                                'bg-green-500 animate-pulse': item.isActive,
+                                'bg-gray-400': !item.isActive
+                            }">
+              </span>
+              <span>{{ item.userCode }}</span>
+            </div>
+          </td>
+
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
+            {{ item.fullName }}
+          </td>
+
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
+                {{ item.email }}
+              </td>
+
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
+                {{ item.phone }}
+              </td>
+          <!-- Photo -->
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
+            @if (item.photoUrl) {
+              <img
+                src="{{ apiUrl + '/api/v1/fileupload/download/' + item.photoUrl }}"
+                alt="photo"
+                class="w-10 h-10 rounded-full border" />
+              } @else {
+                <span class="text-400 italic text-sm">No Photo</span>
+              }
+            </td>
+
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-900">
+              {{ item.roleId || 'N/A' }}
+            </td>
+
+            <!-- Actions -->
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+              <select
+                (change)="onAction($event, item)"
+                class="block w-full px-3 py-1.5 text-sm border border-gray-300 rounded-md text-black bg-white shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                <option value="" selected disabled>Actions</option>
+                <option value="edit">Edit</option>
+                <option value="delete">
+                  {{ item.isActive ? 'Deactivate' : 'Activate' }}
+                </option>
+              </select>
+            </td>
+          </tr>
+        </ng-template>
+
+        <!-- No Data -->
+        <ng-template #emptymessage>
+          <tr>
+            <td colspan="6" class="text-center py-6 text-500">
+              @if (showloader) {
+                <app-csloader></app-csloader>
+              }
+              {{ showloader ? '' : 'No data available.' }}
+            </td>
+          </tr>
+        </ng-template>
+
+      </p-table>
+    </div>
+
+    <p-confirmDialog appendTo="body"></p-confirmDialog>
+    <p-toast appendTo="body"></p-toast>

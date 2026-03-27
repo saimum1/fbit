@@ -1,0 +1,316 @@
+<div class="machine-complain-wrapper">
+    <div class="card machine-complain-card">
+        <div class="card">
+            <p-table
+                #dt
+                [value]="viewrows"
+                [paginator]="true"
+                paginatorDropdownAppendTo="body"
+                [rows]="10"
+                [showCurrentPageReport]="true"
+                responsiveLayout="scroll"
+                currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                [rowsPerPageOptions]="[10, 25, 50]"
+                [globalFilterFields]="[
+                    'compId',
+                    'zoneId',
+                    'machineID',
+                    'operatorId',
+                    'shift',
+                    'issueType',
+                    'issueDescription',
+                    'status',
+                    'techInChargeId'
+                ]"
+            >
+                <!-- 🔍 SEARCH BAR + BUTTON -->
+                <ng-template #caption>
+                    <div class="flex flex-wrap gap-2 items-center justify-between">
+                        <p-icon-field class="w-full sm:w-80">
+                            <p-inputicon class="pi pi-search" />
+                            <input
+                                pInputText
+                                type="text"
+                                (input)="onGlobalFilter(dt, $event)"
+                                placeholder="Search machine-complain..."
+                                class="w-full"
+                            />
+                        </p-icon-field>
+                        
+                         <p-datepicker
+                            [(ngModel)]="fromDate"
+                            placeholder="From date"
+                            (onSelect)="filterByDateRange()">
+                        </p-datepicker>
+
+                        <p-datepicker
+                            [(ngModel)]="toDate"
+                            placeholder="To date"
+                            (onSelect)="filterByDateRange()">
+                        </p-datepicker>
+
+                        <button
+                            pButton
+                            icon="pi pi-trash"
+                            label="Clear"
+                            class="p-button-danger"
+                            (click)="clearDateFilter()">
+                        </button>
+
+                        <button
+                          pButton
+                          icon="pi pi-plus"
+                          label="Create"
+                          class="w-full sm:w-auto"
+                          (click)="openForm()"
+                        ></button>
+
+                    </div>
+                </ng-template>
+
+                <!-- TABLE HEADER -->
+                <ng-template #header>
+                    <tr>
+                        <th pSortableColumn="compId">Unit<p-sortIcon field="compId"></p-sortIcon></th>
+                        <th pSortableColumn="zoneId">Zone<p-sortIcon field="zoneId"></p-sortIcon></th>
+                        <th pSortableColumn="machineID">Machine ID<p-sortIcon field="machineID"></p-sortIcon></th>
+                        <th pSortableColumn="operatorId">Operator<p-sortIcon field="operatorId"></p-sortIcon></th>
+                        <th pSortableColumn="shift">Shift<p-sortIcon field="shift"></p-sortIcon></th>
+                        <th pSortableColumn="issueType">Issue Type<p-sortIcon field="issueType"></p-sortIcon></th>
+                        <th pSortableColumn="issueDescription">Issue Description<p-sortIcon field="issueDescription"></p-sortIcon></th>
+                        <th pSortableColumn="status">Status<p-sortIcon field="status"></p-sortIcon></th>
+                        <th pSortableColumn="techInChargeId">Tech In-Charge<p-sortIcon field="techInChargeId"></p-sortIcon></th>
+                        <th pSortableColumn="issueDate">Issue Date<p-sortIcon field="issueDate"></p-sortIcon></th>
+                        <th pSortableColumn="repairStartTime">Repair Start<p-sortIcon field="repairStartTime"></p-sortIcon></th>
+                        <th pSortableColumn="repairEndTime">Repair End<p-sortIcon field="repairEndTime"></p-sortIcon></th>
+                    </tr>
+                </ng-template>
+
+                <!-- TABLE BODY -->
+                <ng-template #body let-r>
+                    <tr>
+                        <td>{{ r.unitName }}</td>
+                        <td>{{ r.zoneName }}</td>
+                        <td>{{ r.machineCode }}</td>
+                        <td>{{ r.operatorName }}</td>
+                        <td>{{ r.shift }}</td>
+                        <td>{{ r.issueType }}</td>
+                        <td>{{ r.issueDescription }}</td>
+                        <td>{{ r.status }}</td>
+                        <td>{{ r.techInChargeId }}</td>
+                        <td>{{ r.issueDate | date:'dd-MMM-yyyy HH:mm' }}</td>
+                        <td>{{ r.repairStartTime }}</td>
+                        <td>{{ r.repairEndTime }}</td>
+
+                        <!-- ✅ ACTIONS -->
+                        <td class="flex gap-2">
+                        <button
+                            pButton
+                            icon="pi pi-pencil"
+                            severity="secondary"
+                            size="small"
+                            (click)="editRow(r)">
+                        </button>
+
+                        <button
+                            pButton
+                            icon="pi pi-trash"
+                            severity="danger"
+                            size="small"
+                            (click)="deleteRow(r.compId)">
+                        </button>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+
+            <p-dialog
+                header="{{ isEditMode ? 'Edit Machine Complain' : 'Create Machine Complain' }}"
+                [(visible)]="showForm"
+                [modal]="true"
+                [style]="{ width: '30vw' }"
+                [breakpoints]="{ '960px': '95vw' }"
+                [draggable]="false"
+                [resizable]="false">
+
+                <app-machine-complain-form
+                    [data]="selectedRow"
+                    [isEdit]="isEditMode"
+                    (saved)="onFormSaved()">
+                </app-machine-complain-form>
+
+            </p-dialog>
+
+            <!-- <p-dialog 
+                header="Machine Complain Form"
+                [(visible)]="showForm"
+                [modal]="true"
+                [style]="{width: '30vw'}"
+                [breakpoints]="{'960px': '95vw'}"
+                [draggable]="false"
+                [resizable]="false">
+
+                <app-machine-complain-form></app-machine-complain-form>
+
+            </p-dialog> -->
+            
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TableModule } from 'primeng/table';
+import { InputTextModule } from 'primeng/inputtext';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
+import { ButtonModule } from 'primeng/button';
+import { DialogModule } from 'primeng/dialog';
+import { DatePickerModule } from 'primeng/datepicker';
+import { MachineComplainForm } from '../machine-complain-form/machine-complain-form';
+import { MachineComplainI, MachineComplainService, MachineComplainViewI } from '../../../service/machine-complain-service';
+
+@Component({
+  selector: 'app-machine-complain',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    TableModule,
+    InputTextModule,
+    IconFieldModule,
+    InputIconModule,
+    ButtonModule,
+    DialogModule,
+    DatePickerModule,
+    MachineComplainForm
+  ],
+  templateUrl: './machine-complain.html',
+  styleUrls: ['./machine-complain.scss']
+})
+export class MachineComplain implements OnInit {
+
+  //rows: MachineComplainI[] = [];
+  originalRows: MachineComplainViewI[] = [];
+  viewrows: MachineComplainViewI[] = [];  // will be filled from API
+  
+  showForm: boolean = false;
+  selectedRow: MachineComplainI | null = null;
+  isEditMode = false;
+
+  //date filter variables
+  fromDate: Date | null = null;
+  toDate: Date | null = null;
+
+  // ✅ Inject the service
+  constructor(private machineComplainService: MachineComplainService) {}
+
+  ngOnInit(): void {
+    this.loadData();  // call API on init
+  }
+
+  filterByDateRange() {
+    if (!this.fromDate && !this.toDate) {
+      this.viewrows = [...this.originalRows];
+      return;
+    }
+
+    const from = this.fromDate ? new Date(this.fromDate) : null;
+    const to = this.toDate ? new Date(this.toDate) : null;
+
+    if (to) {
+      to.setHours(23, 59, 59, 999); // include full day
+    }
+
+    this.viewrows = this.originalRows.filter(row => {
+      const issueDate = new Date(row.issueDate);
+
+      if (from && issueDate < from) return false;
+      if (to && issueDate > to) return false;
+
+      return true;
+    });
+  }
+
+
+  clearDateFilter() {
+    this.fromDate = null;
+    this.toDate = null;
+    this.viewrows = [...this.originalRows];
+  }
+
+
+  loadData() {
+    this.machineComplainService.getWithDetails().subscribe({
+      next: data => {
+        this.originalRows = data;
+        this.viewrows = [...data]; // clone
+      },
+      error: err => console.error(err)
+    });
+  }
+
+
+  // loadData() {
+  //   this.machineComplainService.getWithDetails().subscribe({
+  //     next: data => this.viewrows = data,
+  //     error: err => console.error(err)
+  //   });
+  // }
+
+  openForm() {
+    this.isEditMode = false;
+    this.selectedRow = null;
+    this.showForm = true;
+  }
+
+  closeForm() {
+    this.showForm = false;
+  }
+
+  editRow(row: MachineComplainI) {
+    this.isEditMode = true;
+    this.selectedRow = { ...row }; // clone
+    this.showForm = true;
+  }
+
+  deleteRow(compId: number) {
+    if (!confirm('Are you sure you want to delete this record?')) return;
+
+    this.machineComplainService.delete(compId).subscribe({
+      next: () => this.loadData(),
+      error: err => console.error('Delete failed', err)
+    });
+  }
+
+  onFormSaved() {
+    this.showForm = false;
+    this.loadData();
+  }
+
+  onGlobalFilter(dt: any, event: Event) {
+    const input = event.target as HTMLInputElement | null;
+    dt.filterGlobal(input?.value ?? '', 'contains');
+  }
+}

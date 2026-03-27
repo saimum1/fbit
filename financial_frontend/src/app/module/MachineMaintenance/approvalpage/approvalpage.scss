@@ -1,0 +1,240 @@
+.custom-select {
+  position: relative;
+  font-size: 12px;
+}
+
+ .field {
+    display: flex;
+    flex-direction: column;
+
+    label {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+  }
+/* INPUT-LIKE HEADER */
+
+.select-header {
+  width: 120px;               /* 🔥 YOU CONTROL THIS */
+  border: 1px solid #cfcfcf;
+  border-radius: 4px;
+  padding: 3px 4px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  height: 28px;
+  box-sizing: border-box;
+}
+
+/* Selected text behaves like input content */
+.selected-container {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;           /* 🔥 horizontal scroll */
+  white-space: nowrap;
+  flex: 1;
+  scrollbar-width: none;
+
+  /* Hide scrollbar in WebKit (Chrome, Edge, Safari) */
+  -ms-overflow-style: none; 
+}
+
+/* Hide vertical expansion */
+.selected-container::-webkit-scrollbar {
+  height: 4px;
+}
+
+.placeholder {
+  color: #999;
+}
+
+.selected {
+  
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 11px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Arrow fixed on right */
+.arrow {
+  margin-left: 4px;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+
+.select-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: max-content;        /* 🔥 depends on option text */
+  min-width: 160px;
+  max-width: 260px;
+  background-color:#f4f1f1;
+  border: 1px solid #cfcfcf;
+  border-radius: 4px;
+  margin-top: 4px;
+  max-height: 180px;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.select-option {
+  background-color: transparent ! important;
+
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.select-option:hover {
+  background: #f5f7fa;
+}
+
+.checkbox {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #666;
+  margin-right: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.checkbox.checked {
+  background: #1976d2;
+  border-color: #1976d2;
+  position: relative;
+}
+
+.checkbox.checked::after {
+  content: '✓';
+  position: absolute;
+  color: #fff;
+  font-size: 10px;
+  top: -1px;
+  left: 3px;
+}
+
+
+
+
+
+
+
+
+
+
+.form-container {
+  padding: 1rem;
+}
+
+.custom-grid-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  
+  .grid-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr; // 2 Columns
+    gap: 1.5rem;
+
+    // On mobile, make it 1 column
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .full-width {
+    grid-column: 1 / -1; // Span full width
+  }
+
+  .button-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 1rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+
+    label {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+  }
+
+  // Make inputs consistent height
+  :host ::ng-deep .p-select, 
+  :host ::ng-deep .p-inputtext {
+    height: 42px;
+    font-size: 1rem;
+    border-radius: 4px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.machine-complain-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;   /* centers the table */
+    padding: 2px;
+}
+
+
+.p-datatable {
+    width: 100% !important;     /* ensure full width inside card */
+}
+
+.p-datatable-wrapper {
+    overflow-x: auto;           /* prevent horizontal breaking */
+}
+
+
+
+
+
+
+.sp-expand-row td {
+  animation: slideDown 0.25s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

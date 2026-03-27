@@ -1,0 +1,7 @@
+.create-permission-root {
+  .card { border: 1px solid #e5e7eb; padding: 1rem; border-radius: 6px; }
+  .header { display:flex; justify-content:space-between; align-items:center; }
+  .form-grid { display:flex; gap:1rem; flex-wrap:wrap; }
+  .project-block { background: #fafafa00; }
+  .menu-row textarea { resize: vertical; }
+}

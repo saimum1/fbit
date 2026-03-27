@@ -1,0 +1,77 @@
+# -------------------------
+# Angular / Node
+# -------------------------
+node_modules/
+dist/
+dist-browser/
+.angular/
+.angular/cache/
+.tmp/
+
+# -------------------------
+# Logs
+# -------------------------
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# -------------------------
+# Environment Files (do not push secrets)
+# -------------------------
+
+
+
+# src/environments/environment.ts
+# src/environments/environment.prod.ts
+# src/environments/environment.development.ts
+# src/environments/*.local.ts
+
+# -------------------------
+# IDE / Editor
+# -------------------------
+.vscode/
+.idea/
+*.code-workspace
+
+# VSCode settings overrides
+*.launch
+*.task.json
+
+# -------------------------
+# OS System Files
+# -------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# -------------------------
+# Build Artifacts / Temp
+# -------------------------
+*.log
+*.tmp
+*.temp
+.vs
+/.vs
+# Cache files
+.cache/
+.parcel-cache/
+.npm/
+.yarn/
+.pnpm-store/
+
+# -------------------------
+# Testing
+# -------------------------
+coverage/
+test-output/
+.sass-cache/
+karma-*.log
+
+# -------------------------
+# Misc
+# -------------------------
+*.bak
+*.swp
+*.swo

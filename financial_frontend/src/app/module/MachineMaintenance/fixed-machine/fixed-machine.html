@@ -1,0 +1,84 @@
+<div >
+    <div class="card ">
+        <p-table
+            #dt
+            [value]="machines"
+            [paginator]="true"
+            paginatorDropdownAppendTo="body"
+            [rows]="10"
+            [showCurrentPageReport]="true"
+            responsiveLayout="scroll"
+            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+            [rowsPerPageOptions]="[10, 25, 50]"
+            [globalFilterFields]="[
+                'compId',
+                'zoneId',
+                'machineID',
+                'operatorId',
+                'shift',
+                'issueType',
+                'issueDescription',
+                'fixedBy',
+                'issueDate',
+                'repairStartTime',
+                'repairEndTime',
+                'status'   
+            ]"
+        >
+            <!-- 🔍 SEARCH -->
+            <ng-template #caption>
+                <div class="flex flex-wrap gap-2 items-center justify-between ">
+                    <p-icon-field class="w-full sm:w-80 " >
+                        <input
+                        style="border: 1px solid rgba(0, 0, 255, 0.222);border-radius: 6px;padding: .5rem;"
+                            pInputText
+                            type="text"
+                            (input)="onGlobalFilter(dt, $event)"
+                            placeholder="Search Fixed Machine..."
+                            class="w-full"
+                        />
+                    </p-icon-field>
+                </div>
+            </ng-template>
+
+            <!-- HEADER -->
+            <ng-template #header>
+                <tr>
+                    <th pSortableColumn="compId">ID <p-sortIcon field="compId"></p-sortIcon></th>
+                    <th pSortableColumn="zoneId">Zone ID <p-sortIcon field="zoneId"></p-sortIcon></th>
+                    <th pSortableColumn="machineID">Machine ID <p-sortIcon field="machineID"></p-sortIcon></th>
+                    <th pSortableColumn="operatorId">Operator  <p-sortIcon field="operatorId"></p-sortIcon></th>
+                    <th pSortableColumn="shift">Shift <p-sortIcon field="shift"></p-sortIcon></th>
+                    <th pSortableColumn="issueType">Issue Type <p-sortIcon field="issueType"></p-sortIcon></th>
+                    <th pSortableColumn="issueDescription">Issue Description <p-sortIcon field="issueDescription"></p-sortIcon></th>
+                    <th pSortableColumn="fixedBy">Fixed By <p-sortIcon field="fixedBy"></p-sortIcon></th>
+                    <th pSortableColumn="issueDate">Issue Date <p-sortIcon field="issueDate"></p-sortIcon></th>
+                    <th pSortableColumn="repairStartTime">Repair Start <p-sortIcon field="repairStartTime"></p-sortIcon></th>
+                    <th pSortableColumn="repairEndTime">Repair End <p-sortIcon field="repairEndTime"></p-sortIcon></th>
+                    <th pSortableColumn="status">Status <p-sortIcon field="status"></p-sortIcon></th>
+                </tr>
+            </ng-template>
+
+            <!-- BODY -->
+            <ng-template #body let-r>
+                <tr>
+                    <td>{{ r.compId }}</td>
+                    <td>{{ r.zoneId }}</td>
+                    <td>{{ r.machineCode }}</td>
+                    <td>{{ r.operatorName }}</td>
+                    <td>{{ r.shift }}</td>
+                    <td>{{ r.issueType }}</td>
+                    <td>{{ r.issueDescription }}</td>
+                    <td>{{ r.fixedBy }}</td>
+                    <td>{{ r.issueDate | date:'dd-MMM-yyyy HH:mm' }}</td>
+                    <td>{{ r.repairStartTime | date:'dd-MMM-yyyy HH:mm' }}</td>
+                    <td>{{ r.repairEndTime | date:'dd-MMM-yyyy HH:mm' }}</td>
+                    <td>
+                        <span class="badge bg-success text-green-600">{{ r.status }}</span>
+                    </td>
+                </tr>
+            </ng-template>
+
+        </p-table>
+    </div>
+</div>

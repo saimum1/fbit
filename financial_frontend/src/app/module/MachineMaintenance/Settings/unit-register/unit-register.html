@@ -1,0 +1,142 @@
+<p-toast></p-toast>
+<p-confirmDialog appendTo="body"></p-confirmDialog>
+
+<div class="card">
+
+
+
+  <!-- TABLE -->
+  <p-table
+    #dt
+    [value]="units"
+    [loading]="loading"
+    [paginator]="true"
+    [rows]="10"
+    styleClass="p-datatable-sm"
+    [showCurrentPageReport]="true"
+    responsiveLayout="scroll"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+    [rowsPerPageOptions]="[10, 25, 50]"
+  [globalFilterFields]="[
+    'unitName',
+    'isActive'
+  ]"
+    >
+    <ng-template #caption>
+      <div class="flex flex-wrap gap-2 items-center justify-between mb-3">
+        <p-icon-field class="w-full sm:w-80">
+          <p-inputicon class="pi pi-search"></p-inputicon>
+          <input
+            pInputText
+            type="text"
+            (input)="onGlobalFilter(dt, $event)"
+            placeholder="Search unit..."
+            class="w-full"
+            />
+          </p-icon-field>
+
+          <button
+            pButton
+            icon="pi pi-plus"
+            label="New Unit"
+            (click)="openCreate()"
+          ></button>
+        </div>
+      </ng-template>
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Sl</th>
+          <th>Unit Name</th>
+          <th>Status</th>
+          <th class="text-center" style="width:120px">Action</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-unit let-i="rowIndex">
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>{{ unit.unitName }}</td>
+          <td>
+            <span
+              class="font-semibold"
+              [class.text-green-600]="unit.isActive"
+              [class.text-red-600]="!unit.isActive"
+              >
+              {{ unit.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td class="text-center">
+            <i
+              class="pi pi-pencil text-blue-600 cursor-pointer mr-3"
+              pTooltip="Edit"
+              (click)="openEdit(unit)"
+            ></i>
+            <i
+              class="pi pi-trash text-red-600 cursor-pointer"
+              pTooltip="Delete"
+              (click)="confirmDelete(unit)"
+            ></i>
+          </td>
+        </tr>
+      </ng-template>
+
+    </p-table>
+  </div>
+
+  <!-- CREATE / EDIT DIALOG -->
+  <p-dialog
+    [(visible)]="showDialog"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [style]="{ width: '420px' }"
+    header="{{ editingId ? 'Edit Unit' : 'Create Unit' }}"
+    >
+
+    <form [formGroup]="unitForm" class="p-fluid">
+
+      <div class="field mb-3">
+        <label>Unit Name</label>
+        <input
+          pInputText
+          formControlName="unitName"
+          name="unitName"
+          placeholder="Enter unit name"
+          />
+          @if (unitForm.get('unitName')?.invalid && unitForm.get('unitName')?.touched) {
+            <small
+              class="p-error"
+              >
+              Unit name is required
+            </small>
+          }
+        </div>
+
+        <div class="field-checkbox mb-4">
+          <p-checkbox binary="true" formControlName="isActive" name="isActive"></p-checkbox>
+          <label class="ml-2">Active</label>
+        </div>
+
+        <div class="flex justify-end gap-2">
+          <button
+            pButton
+            type="button"
+            label="Cancel"
+            class="p-button-text"
+            icon="pi pi-times"
+            (click)="closeDialog()"
+          ></button>
+
+          <button
+            pButton
+            type="button"
+            label="{{ editingId ? 'Update' : 'Save' }}"
+            icon="pi pi-check"
+            [disabled]="unitForm.invalid"
+            (click)="save()"
+          ></button>
+        </div>
+
+      </form>
+    </p-dialog>

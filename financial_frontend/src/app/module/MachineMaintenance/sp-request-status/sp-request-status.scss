@@ -1,0 +1,118 @@
+.sp-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 22px;
+    margin-bottom: 14px;
+
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid #e7eaf3;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+
+    transition: transform .15s ease-in-out, box-shadow .15s ease;
+}
+
+.sp-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.10);
+}
+
+/* -------------------- INFO SECTION -------------------- */
+// .sp-info {
+//     display: flex;
+//     align-items: center;
+//     gap: 28px;
+//     font-size: 15px;
+//     font-weight: 500;
+//     color: #334155;
+//     flex-wrap: wrap;
+// }
+
+// .sp-name {
+//     font-size: 17px;
+//     font-weight: 600;
+//     color: #244465;
+// }
+
+.sp-info {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: center;
+    column-gap: 40px;
+    flex: 1;
+}
+
+.sp-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: #244465;
+}
+
+/* Labels and values */
+.sp-label {
+    color: #6c7a92;
+    font-weight: 500;
+}
+
+.sp-value {
+    font-weight: 600;
+    color: #324b72;
+}
+
+/* -------------------- STATUS BADGE -------------------- */
+.sp-status {
+    min-width: 100px;
+    padding: 6px 14px;
+    text-align: center;
+
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.waiting {
+    background: #fff6d9;
+    color: #9b7a0c;
+}
+
+.processing {
+    background: #e1edff;
+    color: #1e64d1;
+}
+
+.completed {
+    background: #ddf5e7;
+    color: #2d8a4c;
+}
+
+.rejected {
+    background: #fce2e5;
+    color: #c72634;
+}
+
+
+
+/* -------------------- MOBILE RESPONSIVE -------------------- */
+@media (max-width: 576px) {
+    .sp-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px 18px;
+    }
+
+    .sp-status {
+        align-self: flex-end;
+    }
+
+    .sp-info {
+        gap: 16px;
+        font-size: 14px;
+    }
+
+    .sp-name {
+        font-size: 16px;
+    }
+}

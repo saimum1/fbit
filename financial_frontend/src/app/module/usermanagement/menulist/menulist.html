@@ -1,0 +1,109 @@
+<div class="flex flex-col gap-6 p-4  rounded-lg shadow border border-gray-200">
+
+  <!-- Top bar with Create Project button and Project Filter -->
+  <div class="flex justify-between items-center flex-wrap gap-4">
+    <p-select
+      [options]="projectFilterOptions"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Filter by Project"
+      [(ngModel)]="selectedProjectFilter"
+      (onChange)="applyProjectFilter()"
+      class="w-60"
+    ></p-select>
+
+    <button
+      pButton
+      pRipple
+      label="Create New Project"
+      icon="pi pi-plus"
+      class="p-button-success"
+      (click)="openProjectPopup()"
+    ></button>
+  </div>
+
+  <!-- Projects Table -->
+  <p-table
+    [value]="filteredProjects"
+    [paginator]="true"
+    [rows]="10"
+    [rowsPerPageOptions]="[10,25,50]"
+    [responsiveLayout]="'scroll'"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords}"
+    [showCurrentPageReport]="true"
+    styleClass="p-datatable-sm p-datatable-striped p-datatable-rounded shadow-md"
+  >
+
+    <!-- Table Header -->
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Project ID</th>
+        <th>Project Name</th>
+        <th>Menus</th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+
+    <!-- Table Body -->
+    <ng-template pTemplate="body" let-project>
+      <tr class="hover:bg-gray-50 hover:text-gray-900">
+        <td>{{ project.project?.id }}</td>
+        <td>{{ project.project?.name }}</td>
+         <td>
+        @if (project.menus?.length > 0) {
+          <div class="flex flex-wrap w-[15rem] max-h-25 overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
+            @for (menu of project.menus; track menu) {
+              <span class="bg-blue-100 text-blue-800 text-xs font-semibold mr-2 mb-2 px-2.5 py-0.5 rounded">
+                {{ menu.name }}
+              </span>
+            }
+          </div>
+        } @else {
+          <span class="text-400">No menus added</span>
+        }
+      </td>
+        <td>
+          <p-select
+            [options]="projectActionOptions"
+            placeholder="Select"
+            (onChange)="onProjectAction($event.value, project)"
+          
+          ></p-select>
+        </td>
+      </tr>
+    </ng-template>
+
+    <!-- Empty Table Message -->
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="4" class="text-center text-500 py-4">
+          @if (showLoader) {
+            <app-csloader></app-csloader>
+          } @else {
+            No projects available.
+          }
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<!-- Modal for Creating/Editing Project -->
+<p-dialog
+  header="{{ selectedProject !== null ? 'Update Project' : 'Create Project' }}"
+  [(visible)]="showProjectPopup"
+  [modal]="true"
+  [style]="{ width: '50vw' }"
+  [closable]="true"
+  (onHide)="onDialogClose()"
+  [baseZIndex]="10000"
+  [styleClass]="'rounded-lg shadow-xl'"
+>
+  <app-createmenu
+    [selectedProject]="selectedProject"
+    (onSaved)="reloadProjects()"
+    (onClose)="closePopup()"
+  ></app-createmenu>
+</p-dialog>
+
+<p-confirmDialog appendTo="body"></p-confirmDialog>

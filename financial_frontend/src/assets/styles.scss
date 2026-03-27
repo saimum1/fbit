@@ -1,0 +1,18 @@
+/* You can add global styles to this file, and also import other style files */
+@use './tailwind.css';
+@use './layout/layout.scss';
+@use 'primeicons/primeicons.css';
+@use './demo/demo.scss';
+
+*,body{
+    font-size: 13px !important;
+} 
+
+select{
+    color: #7675B5 !important;
+    background-color: transparent !important;
+}
+select option{
+    color: #7675B5 !important;
+    background-color: whitesmoke !important;
+}

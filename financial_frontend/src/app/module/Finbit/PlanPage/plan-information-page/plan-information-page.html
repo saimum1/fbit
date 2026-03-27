@@ -1,0 +1,161 @@
+<p-toast></p-toast>
+
+<!-- Outer card wrapper -->
+<div class="bg-white border border-gray-300 shadow-sm rounded-sm overflow-hidden w-full">
+
+
+
+  <!-- ── Form Body ───────────────────────────────────────────────── -->
+  <div class="px-5 pt-4 pb-5 bg-white">
+
+    <!-- Row 1 · Plan name + Short name -->
+    <div class="flex gap-3 mb-3">
+
+      <div class="flex flex-col flex-[2.2]">
+        <label class="block text-[11px] font-medium text-gray-600 mb-0.5">Plan name</label>
+        <input
+          type="text"
+          pInputText
+          [(ngModel)]="plan.planName"
+          class="h-[22px] px-2 text-xs border border-gray-300 rounded-[2px] bg-white text-gray-800
+                 focus:outline-none focus:border-[#4a7c59] focus:ring-1 focus:ring-[#4a7c5940] w-full transition-colors" />
+      </div>
+
+      <div class="flex flex-col flex-1">
+        <label class="block text-[11px] font-medium text-gray-600 mb-0.5">Short name</label>
+        <input
+          type="text"
+          pInputText
+          [(ngModel)]="plan.shortName"
+          class="h-[22px] px-2 text-xs border border-gray-300 rounded-[2px] bg-white text-gray-800
+                 focus:outline-none focus:border-[#4a7c59] focus:ring-1 focus:ring-[#4a7c5940] w-full transition-colors" />
+      </div>
+
+    </div>
+
+    <!-- Row 2 · Industry product type + Link with rollup plan -->
+    <div class="flex gap-3 mb-3">
+
+      <div class="flex flex-col w-[160px]">
+        <label class="block text-[11px] font-medium text-gray-600 mb-0.5">Industry product type</label>
+        <div class="relative">
+             <p-select
+            [(ngModel)]="plan.industryProductType"
+              class="w-full z-100" 
+                 [options]="productType"
+                optionLabel="label"
+                optionValue="value"
+                [filter]="true"
+                appendTo="body"  appendTo="body">
+          </p-select>
+        </div>
+      </div>
+
+      <div class="flex flex-col w-[200px]">
+        <label class="block text-[11px] font-medium text-gray-600 mb-0.5">Link with roll up plan</label>
+        <div class="relative">
+          <p-select
+             [(ngModel)]="plan.linkWithRollupPlan"
+              [options]="unitOptions"
+                optionLabel="label"
+                optionValue="value"
+                [filter]="true"
+                appendTo="body"
+                class="w-full z-100" >
+          </p-select>
+         
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Row 3 · Forecast start month + Year + F. length -->
+    <div class="flex items-end gap-2 mb-3">
+
+      <div class="flex flex-col w-[130px]">
+        <label class="block text-[11px] font-medium text-gray-600 mb-0.5">Forecast start month</label>
+        <div class="relative">
+          <p-select
+               [(ngModel)]="plan.forecastStartMonth"
+                [options]="months"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Select month"
+                [filter]="true"
+                appendTo="body"
+                class="w-full z-100">
+          </p-select>
+        
+        </div>
+      </div>
+
+      <div class="flex flex-col ">
+        <label class="block text-[11px] font-medium text-gray-600 mb-0.5">Year</label>
+        <input
+          type="number"
+          pInputText
+          [(ngModel)]="plan.year"
+          class="w-[8rem] !h-[2.5rem]" />
+      </div>
+
+      <div class="flex flex-col ">
+        <label class="block text-[11px] font-medium text-gray-600 mb-0.5">F. length</label>
+        <input
+          type="number"
+          pInputText
+          [(ngModel)]="plan.forecastLength" 
+          class="w-[8rem] !h-[2.5rem]"/>
+      </div>
+
+    </div>
+
+    <!-- Row 4 · Radio buttons -->
+   <div class="flex items-center gap-5 mb-4">
+
+      <label class="flex items-center gap-1.5 text-xs text-gray-700 cursor-pointer select-none">
+        <p-radioButton
+          name="forecastType"
+          value="roll"  
+            className="green-radio"
+          [(ngModel)]="plan.forecastType">
+        </p-radioButton>
+        Roll forecast
+      </label>
+
+      <label class="flex items-center gap-1.5 text-xs text-gray-700 cursor-pointer select-none">
+        <p-radioButton
+          name="forecastType"
+          value="move"
+          [(ngModel)]="plan.forecastType">
+        </p-radioButton>
+        Move forecast
+      </label>
+
+    </div> 
+
+
+    <!-- Row 5 · Plan logo -->
+    <div class="mb-5">
+      <label class="block text-[11px] font-medium text-gray-600 mb-1">Plan logo</label>
+      <div class="w-[160px] h-[95px] border border-gray-300 bg-gray-100 rounded-[2px]"></div>
+    </div>
+
+    <!-- ── Footer Buttons ──────────────────────────────────────────── -->
+    <div class="flex items-center gap-2 pt-1 border-t border-gray-100">
+
+      <button
+        pButton
+        type="button"
+        label="OK"
+        (click)="submitProject()"
+        [loading]="showLoader"
+        class="!h-[26px] !px-5 !text-xs !font-medium !bg-[#4a4a4a] !border-[#333] !text-white w-[10rem] rounded-[8px]
+               hover:!bg-[#3a3a3a] active:!bg-[#2a2a2a]  transition-colors">
+      </button>
+
+     
+ 
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,39 @@
+
+
+
+<div class="register-container">
+  <p-toast></p-toast>
+
+  <div class="card register-card">
+
+    <div class="register-grid">
+
+      <!-- USER CODE -->
+      <div class="field">
+        <label>Role Name *</label>
+        <input type="text" pInputText [(ngModel)]="role.roleName" />
+      </div>
+
+      <!-- EMAIL -->
+      <div class="field">
+        <label>Short Name *</label>
+        <input type="text" pInputText [(ngModel)]="role.shortName" />
+      </div>
+
+      <div class="field">
+        <label>Description</label>
+        <input type="text" pInputText [(ngModel)]="role.description" />
+      </div>
+
+     <button
+        pButton
+        type="button"
+        label="{{ updateMode == true ? 'Update' : 'Create' }} Role"
+        class="p-button-success submit-btn"
+        (click)="submitRole()"
+        [loading]="showLoader">
+      </button>
+      
+    </div>
+  </div>
+</div>

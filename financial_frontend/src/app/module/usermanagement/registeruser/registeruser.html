@@ -1,0 +1,212 @@
+
+
+<div class="register-container">
+  <div class="card register-card">
+    <div class="register-grid">
+
+      <!-- USER CODE -->
+      <!-- <div class="field">
+      <label>User Code *</label>
+      <input
+        #userCodeInput
+        type="text"
+        pInputText
+        [(ngModel)]="user.userCode"
+        [class.border-red-500]="submitted && !user.userCode"
+        class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div> -->
+      <!-- <ng-container *ngIf="updatemode"> -->
+      @if (!updatemode) {
+        <div class="flex justify-end items-center mb-4">
+          <label class="mr-3 text-sm font-medium text-700">Send Mail</label>
+          <button
+            type="button"
+            (click)="sendMail = !sendMail"
+            [class.bg-green-500]="sendMail"
+            [class.bg-gray-300]="!sendMail"
+            class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-300 focus:outline-none"
+            >
+            <span
+              [class.translate-x-6]="sendMail"
+              [class.translate-x-1]="!sendMail"
+              class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform duration-300"
+            ></span>
+          </button>
+        </div>
+      }
+    <!-- </ng-container> -->
+
+
+    <div class="field">
+      <label>User Code *</label>
+      <input
+        type="text"
+        pInputText
+        name="userCode"
+        [(ngModel)]="user.userCode"
+        required
+        #userCode="ngModel"
+        [ngClass]="{ 'ng-invalid ng-dirty': userCode.invalid && userCode.touched }"
+        class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
+
+      <!-- EMAIL -->
+      <!-- <div class="field">
+      <label>Email *</label>
+      <input
+        #emailInput
+        type="email"
+        pInputText
+        [(ngModel)]="user.email"
+        [class.border-red-500]="submitted && !user.email"
+        class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div> -->
+
+
+
+      <div class="field">
+        <label>Email *</label>
+        <input
+          type="text"
+          pInputText
+          name="email"
+          [(ngModel)]="user.email"
+          required
+          email
+          #email="ngModel"
+
+          class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+
+        <!-- PASSWORD -->
+        <!-- <ng-container *ngIf="!updatemode">
+        <div class="field">
+          <label>Password *</label>
+          <p-password
+            #passwordInput
+            [(ngModel)]="user.password"
+            feedback="false"
+            [toggleMask]="true"
+            [ngClass]="{'border-red-500': submitted && !user.password}"
+            class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          ></p-password>
+        </div>
+      </ng-container> -->
+
+      <ng-container >
+        <div class="field">
+          <label>Password *</label>
+          <p-password
+            name="password"
+            [(ngModel)]="user.password"
+            required
+            feedback="false"
+            [toggleMask]="true"
+            #password="ngModel"
+            [ngClass]="{ 'ng-invalid ng-dirty': password.invalid && password.touched }"
+            class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          ></p-password>
+        </div>
+      </ng-container>
+
+
+      <!-- FULL NAME -->
+      <!-- <div class="field">
+      <label>Full Name *</label>
+      <input
+        #fullNameInput
+        type="text"
+        pInputText
+        [(ngModel)]="user.fullName"
+        [class.border-red-500]="submitted && !user.fullName"
+        class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div> -->
+
+      <div class="field">
+        <label>Full Name *</label>
+        <input
+          type="text"
+          pInputText
+          name="fullName"
+          [(ngModel)]="user.fullName"
+          required
+          #fullName="ngModel"
+          [ngClass]="{ 'ng-invalid ng-dirty': fullName.invalid && fullName.touched }"
+          class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+
+        <!-- PHOTO -->
+        <div class="field">
+          <label>Phone</label>
+          <input type="text" pInputText [(ngModel)]="user.phone" class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+
+
+
+        <div class="field">
+          <label>Unit</label>
+          <select  [(ngModel)]="user.unitid"     (ngModelChange)="loadZones($event)"  class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 text-black bg-white">
+            <option  [ngValue]="null" selected>Select a project</option>
+            @for (p of unitOptions; track p) {
+              <option [value]="p?.value">{{p.label}}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Zone</label>
+          <select  [(ngModel)]="user.zoneid"  class="w-full border border-gray-300 text-black bg-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option  [ngValue]="null" selected>Select a project</option>
+            @for (p of zoneOptions; track p) {
+              <option [value]="p?.value">{{p?.label}}</option>
+            }
+          </select>
+        </div>
+
+
+        <div class="field">
+          <label>Category</label>
+          <select  [(ngModel)]="user.userType"  class="w-full border border-gray-300 text-black bg-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option  [ngValue]="null" selected>Select a category</option>
+            @for (p of userTypeOptions; track p) {
+              <option [value]="p?.value">{{p?.label}}</option>
+            }
+          </select>
+        </div>
+
+        <!-- ROLE -->
+        <div class="field">
+          <label>Role ID</label>
+          <select  [(ngModel)]="user.roleid"  class="w-full border border-gray-300 text-black bg-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option  [ngValue]="null" selected>Select a project</option>
+            @for (p of roles; track p) {
+              <option [value]="p?.id">{{p?.id}} - {{p?.roleName}}</option>
+            }
+          </select>
+        </div>
+
+        <!-- BUTTON -->
+        @if (userStore.hasFunctionPermission('createuser')) {
+          <button
+            pButton
+            type="button"
+            label="{{updatemode ? 'Update' : 'Register'}} User"
+            class="p-button-success submit-btn"
+            (click)="submitUser()"
+            [loading]="showLoader"
+          ></button>
+        }
+
+      </div>
+    </div>
+  </div>

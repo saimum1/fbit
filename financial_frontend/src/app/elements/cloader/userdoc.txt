@@ -1,0 +1,114 @@
+# UniLoader & CSLoader Usage Guide
+
+## Overview
+
+This document explains how to use **CSLoader** and **UniLoader** in your Angular application.
+
+* **CSLoader**: A component-level loader that adjusts to the dimensions of its parent container.
+* **UniLoader**: A universal full-screen loader that covers the entire window with a high z-index (10000) and blocks all user interactions until closed.
+
+---
+
+## 1. CSLoader
+
+### What It Is
+
+**CSLoader** is a lightweight, container-sensitive loader. You place it inside any `<div>` or component, and it automatically sizes itself based on the parent element.
+
+### When to Use CSLoader
+
+* When you want to show loading indicator **only inside a specific section** of a page.
+* When the rest of the UI should remain usable.
+* When doing partial data loads (e.g., table refresh, sidebar loading, panel updates).
+
+### How It Works
+
+* CSLoader inherits its width and height from its parent.
+* It does **not block the full window**—only the parent.
+* It blends seamlessly inside cards, tables, widgets, or any block element.
+
+### Example Usage
+
+```html
+<div class="content-box" style="position: relative; height: 300px;">
+    <app-csloader *ngIf="loading"></app-csloader>
+
+    <!-- Your content -->
+    <div>
+        <p>Loading data inside this section...</p>
+    </div>
+</div>
+```
+
+Ensure the parent container has `position: relative` if you want CSLoader to overlay correctly.
+
+---
+
+## 2. UniLoader
+
+### What It Is
+
+**UniLoader** is a universal, full-screen overlay loader with a **z-index of 10000**. When displayed, it covers the entire window and blocks all interactions.
+
+### When to Use UniLoader
+
+* When making API calls that affect the **entire application state**.
+* When the user must not interact with anything until loading completes.
+* For global operations: login, bulk updates, file uploads, etc.
+
+### How It Works
+
+* UniLoader uses `position: fixed` and covers the viewport.
+* It is always on top due to high z-index.
+* It blocks clicks, scroll, and keyboard interactions.
+
+### Example Usage
+
+```html
+<app-uniloader *ngIf="showGlobalLoader"></app-uniloader>
+
+<!-- Normal Application Content -->
+<router-outlet></router-outlet>
+```
+
+### Typical Service Usage
+
+```ts
+this.loaderService.show(); // Shows UniLoader
+doSomeAPICall().subscribe({
+    next: (res) => {},
+    error: (err) => {},
+    complete: () => this.loaderService.hide() // Hide automatically
+});
+```
+
+---
+
+## 3. When to Use Which Loader
+
+| Situation                             | Use CSLoader | Use UniLoader |
+| ------------------------------------- | ------------ | ------------- |
+| Loading inside a card/table/div       | ✔️ Yes       | ❌ No          |
+| Loading the entire app                | ❌ No         | ✔️ Yes        |
+| User should not interact              | ❌ No         | ✔️ Yes        |
+| Only part of the UI should be blocked | ✔️ Yes       | ❌ No          |
+| Parent container controls loader size | ✔️ Yes       | ❌ No          |
+
+---
+
+## 4. Best Practices
+
+* Use **only one UniLoader** in the whole app.
+* Use CSLoader freely in multiple components.
+* Do not mix both loaders for the same operation.
+* Keep UniLoader simple and fast to show/hide.
+* Use a LoaderService for UniLoader, but **direct parent logic** is enough for CSLoader.
+
+---
+
+## Summary
+
+* **CSLoader** → internal, section-based, inherits parent dimensions.
+* **UniLoader** → full-screen, high z-index (10000), blocks the entire UI.
+
+Both loaders serve different purposes and improve UX when used correctly.

@@ -1,0 +1,194 @@
+<div class="card"  >
+    <!-- Section 1 -->
+    <!-- Downtime Bar Chart -->
+    <div class="card p-4 shadow-sm  mb-4">
+        <h3 class="approval-header mb-3">
+            <span class="header-text">Last 12 Months Machine Downtime</span>
+            <span class="header-accent"></span>
+        </h3>
+
+        <p-chart type="bar" [data]="downtimeChartData" [options]="downtimeChartOptions" style="height: 320px"> </p-chart>
+    </div>
+
+    <!-- Section 2 -->
+
+    <div class="flex flex-wrap gap-2 items-center justify-between">
+        <h3 class="approval-header">
+            <span class="header-text"> Unit-wise Machine Downtime </span>
+            <span class="header-accent"></span>
+        </h3>
+
+        <p-table
+            #dt
+            [value]=" unitsSummary"
+            [paginator]="true"
+            [rows]="10"
+            styleClass="p-datatable-sm p-datatable-striped bg-transparent"
+            [showCurrentPageReport]="true"
+            responsiveLayout="scroll"
+            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+            [rowsPerPageOptions]="[10, 25, 50]"
+        >
+            <ng-template #header>
+                <tr>
+                    <th>Unit Name</th>
+                    <th>Machine Count</th>
+                    <th>Total Production loss</th>
+                </tr>
+            </ng-template>
+
+            <ng-template #body let-r>
+                <tr>
+                    <td>{{ r.UnitName }}</td>
+                    <td>
+                        <span style="color: red; text-decoration: underline;cursor: pointer;"  (click)="loadMachinesForUnit(r.UnitId)"> {{ r.MachineCount }} </span>
+                    </td>
+                    <td class="text-red-600">{{ getDownTimeString(r.TotalDownTimeMinutes) }}</td>
+                </tr>
+            </ng-template>
+
+            <ng-template #noData>
+                <tbody>
+                    <tr>
+                        <td colspan="9" class="px-6 py-4 text-center text-sm text-gray-500">{{ (loadingUnits || loadingMachines) ? '' : (selectedUnitId ? 'No machines found for this unit.' : 'No units available.') }}</td>
+                    </tr>
+                </tbody>
+            </ng-template>
+        </p-table>
+    </div>
+
+    <p-dialog
+        header="Machines Downtime"
+        [(visible)]="showMachineList"
+        [modal]="true"
+        [style]="{ width: '90vw' }"
+        [breakpoints]="{ '960px': '95vw' }"
+        [draggable]="false"
+        [resizable]="false"
+        (onHide)="this.showMachineList = false"
+        styleClass="rounded-xl"
+    >
+        <div class="flex flex-wrap gap-2 items-center justify-between p-4" *ngIf="selectedUnitId !== null && selectedUnitId !== undefined">
+            <h3 class="approval-header">
+                <span class="header-text">Machines Downtime</span>
+                <span class="header-accent"></span>
+            </h3>
+
+            <p-table
+                #dt
+                [value]="viewrows"
+                [paginator]="true"
+                [rows]="10"
+                styleClass="p-datatable-sm p-datatable-striped bg-transparent"
+                [showCurrentPageReport]="true"
+                responsiveLayout="scroll"
+                currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                [rowsPerPageOptions]="[10, 25, 50]"
+                [globalFilterFields]="[
+                    'CompId',
+                    'MachineCode',
+                    'ZoneName',
+                    'UnitName',
+                    'OperatorName',
+                    'Shift',
+                    'IssueType',
+                    'IssueDescription',
+                    'Status',
+                    'CreatedByName',
+                    'TechResponsName',
+                    'agingText',
+                    'IssueDate',
+                    'TechResponsName',
+                    'InternalSlNo'
+                ]"
+            >
+                <!-- Caption: Search & Filters -->
+                <ng-template #caption>
+                    <div class="flex flex-wrap gap-2 items-center justify-start">
+                        <p-icon-field class="w-full sm:w-80">
+                            <p-inputicon class="pi pi-search" />
+                            <input pInputText type="text" name="global" (input)="onGlobalFilter(dt, $event)" placeholder="Search machine-complain..." class="w-full" />
+                        </p-icon-field>
+
+                        <p-datepicker [(ngModel)]="fromDate" name="fromDate" placeholder="From Issue date" (onSelect)="filterByDateRange()" showIcon></p-datepicker>
+
+                        <p-datepicker [(ngModel)]="toDate" name="toDate" placeholder="To Issue date" (onSelect)="filterByDateRange()" showIcon></p-datepicker>
+
+                        <p-button pButton icon="pi pi-trash" label="Clear" severity="danger" (click)="clearDateFilter()"></p-button>
+                    </div>
+                </ng-template>
+
+                <!-- Table Header -->
+                <ng-template #header>
+                    <tr>
+                        <!-- <th >Serial</th> -->
+                        <th pSortableColumn="CompId">Complain Id<p-sortIcon field="CompId"></p-sortIcon></th>
+                        <th pSortableColumn="UnitName">Unit<p-sortIcon field="UnitName"></p-sortIcon></th>
+                        <th pSortableColumn="ZoneName">Unit<p-sortIcon field="ZoneName"></p-sortIcon></th>
+                    
+                        <th pSortableColumn="machineID">Machine Code<p-sortIcon field="machineID"></p-sortIcon></th>
+                        <th pSortableColumn="InternalSlNo">Internal Sl<p-sortIcon field="machineID"></p-sortIcon></th>
+                        <th pSortableColumn="TechResponsName">Technician</th>
+                        <th pSortableColumn="IssueDate">Issue Date<p-sortIcon field="IssueDate"></p-sortIcon></th>
+                        <th pSortableColumn="agingText">Machine Downtime<p-sortIcon field="repairStartTime"></p-sortIcon></th>
+                        <th pSortableColumn="repairEndTime">Issue Created By<p-sortIcon field="repairEndTime"></p-sortIcon></th>
+                    </tr>
+                </ng-template>
+
+
+                    <!-- (click)="loadWaitingMachinesById(r.CompId)" -->
+                <!-- Table Body -->
+                <ng-container *ngIf="viewrows.length > 0; else noData">
+                    <ng-template #body let-r>
+                        <tr style="transition: all 300ms" 
+                   
+                         class=" hover:!bg-yellow-50 transition-colors duration-200 cursor-pointer">
+                            <!-- <td>{{'MC'+'_'+ r.DisplaySlNo + '_' + (r.MachineCrDt | date:'ddMMyyy') }}</td> -->
+                            <td>{{ r.CompId }}</td>
+                            <td>{{ r.UnitName }}</td>
+                            <td>{{ r.ZoneName }}</td>
+                            <td>{{ r.MachineCode }}</td>
+                            <td>{{ r.InternalSlNo }}</td>
+                            <td>{{ r.TechResponsName }}</td>
+                            <td>{{ r.IssueDate | date:'dd-MMM-yyyy HH:mm' }}</td>
+                            <td class="text-red-600">{{ r.agingText }}</td>
+                            <td>{{ r.CreatedByName }}</td>
+                        </tr>
+                    </ng-template>
+                </ng-container>
+
+                <ng-template #noData>
+                    <tbody>
+                        <tr>
+                            <app-csloader *ngIf="loading"></app-csloader>
+                            <td colspan="3" class="px-6 py-4 text-center text-sm text-gray-500">{{ loading ? '' : 'No projects available.' }}</td>
+                        </tr>
+                    </tbody>
+                </ng-template>
+            </p-table>
+        </div>
+    </p-dialog>
+
+    <!-- Section 3 -->
+
+    <div>
+        <h3 class="approval-header">
+            <span class="header-text">Spare Parts Approval Status</span>
+            <span class="header-accent"></span>
+        </h3>
+
+        <app-approvalpage [approvalType]="'DASHBOARD'"></app-approvalpage>
+    </div>
+</div>
+
+<p-dialog header="Machine Details" [(visible)]="showDetails" [modal]="true" [style]="{ width: '90vw' }" [breakpoints]="{ '960px': '95vw' }" [draggable]="false" [resizable]="false" (onHide)="closeDialog()" styleClass="rounded-xl">
+    <app-machine-details *ngIf="selectedMachine" [item]="selectedMachine" pageType="DASHBOARD"> </app-machine-details>
+</p-dialog>
+
+
+<p-dialog header="" [(visible)]="showMachineOneDetails" [modal]="true" [style]="{ width: '90vw' }" [breakpoints]="{ '960px': '95vw' }" [draggable]="false" [resizable]="false" (onHide)="this.showMachineOneDetails = false" styleClass="rounded-xl">
+    <app-approvalpage [approvalType]="'DASHBOARD'" [selectedcompid]="selectedcompid"></app-approvalpage>
+</p-dialog>
+
+
+<app-uniloader *ngIf="loading"></app-uniloader>

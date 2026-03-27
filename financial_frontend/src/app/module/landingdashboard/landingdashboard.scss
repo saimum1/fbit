@@ -1,0 +1,150 @@
+.dashboard-container {
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background-color: #F1EFEF;
+  box-sizing: border-box;
+  overflow: hidden; /* prevent outer scrollbars */
+}
+
+.cards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;  /* Center all cards */
+  gap: 16px;
+  max-width: 1200px;
+  margin-top: 2rem;
+}
+
+.cards-grid::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.plan-card {
+  background-color: #7a7879;
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  width: 200px;   /* fixed width */
+  height: 180px;  /* fixed height */
+  box-shadow: 4px 2px 5px rgba(22, 1, 1, 0.48);
+  border: 2px solid transparent;
+  transition: border 300ms ease-in-out;
+}
+
+.plan-card:hover {
+  border-color: #2dffca;
+}
+
+.card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.card-logo-text.missing {
+  font-weight: 600;
+  color: #2dff50;
+  text-align: center;
+  flex: 1;
+}
+
+.card-logo {
+  max-height: 24px;
+  object-fit: contain;
+}
+
+.card-icons {
+  display: flex;
+  gap: 5px;
+}
+
+.card-icons i {
+  width: 14px;
+  height: 14px;
+  color: #ffffff;
+  opacity: 0.85;
+}
+
+.card-inner-box {
+  background-color: #ffffff;
+  border-radius: 3px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.plan-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  text-transform: uppercase;
+  margin: 2px 0;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plan-owner {
+  font-size: 0.65rem;
+  color: #555555;
+  margin: 0;
+}
+
+/* Create New Plan Card */
+.plan-card.create-new {
+  border: 2px dashed #aaaaaa;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.plan-card.create-new:hover {
+  border-color: #2dff50;
+}
+
+.add-icon-circle {
+  width: 36px;
+  height: 36px;
+  border: 2px solid #2dff50;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plus-svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Mobile tweaks */
+@media (max-width: 768px) {
+  .cards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .plan-card {
+    width: 150px;
+    height: 160px;
+  }
+  .plan-title {
+    font-size: 0.85rem;
+  }
+  .plan-owner {
+    font-size: 0.55rem;
+  }
+}

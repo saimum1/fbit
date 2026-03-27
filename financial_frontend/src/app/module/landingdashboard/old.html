@@ -1,0 +1,81 @@
+<div class="dashboard-container" >
+
+  <!-- Cards Grid -->
+  <div class="cards-grid">
+    @for (card of cards; track card){
+      <div class="plan-card" (click)="navigateTo(card)" role="button" tabindex="0"
+           (keydown.enter)="navigateTo(card)" (keydown.space)="navigateTo(card)">
+        <div class="card-top-row">
+          <ng-container *ngIf="card.logoUrl; else noLogo">
+            <img [src]="" alt="Card Logo" style="max-height:24px; object-fit:contain;">
+          </ng-container>
+          <ng-template #noLogo>
+            <span class="card-logo-text missing">NO LOGO</span>
+          </ng-template>
+        </div>
+        <div class="card-content flex flex-col gap-2 ">
+            <div class="card-icons w-full flex justify-between items-end flex gap-2 px-1">
+               <i class="pi pi-paperclip"></i>
+              
+              <div class="  flex justify-end items-end flex gap-2 ">
+               <i class="pi pi-cog"></i>
+               <i class="pi pi-user-plus"></i>
+               </div>
+          </div>
+          <div class="card-inner-box">
+            <h3 class="plan-title">{{ card.title }}</h3>
+            <p class="plan-owner">Owner: You</p>
+          </div>
+          </div>
+      </div>
+        }
+
+        <div class="plan-card" (click)="openPlanTab()" role="button" tabindex="0">
+        <div class="flex flex-col items-center gap-1.5 card-top-row mt-4">
+            <span class="card-logo-text missing">FINALCIALBIT</span>
+              <div class="add-icon-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#2dff50" stroke-width="2.5" class="plus-svg">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </div>
+        </div>
+        <div class="card-content flex flex-col gap-2 ">
+            <div class="card-icons w-full flex justify-between items-end flex gap-2 px-1">
+               <i class="pi pi-paperclip"></i>
+              
+              <div class="  flex justify-end items-end flex gap-2 ">
+               <i class="pi pi-cog"></i>
+               <i class="pi pi-user-plus"></i>
+               </div>
+          </div>
+          <div class="card-inner-box">
+            <h3 class="plan-title">Create New Plan</h3>
+            <p class="plan-owner">Owner: You</p>
+          </div>
+          </div>
+      </div>
+   
+
+  </div>
+</div>
+
+
+
+
+
+<p-dialog
+    header=""
+    [(visible)]="showPlandialog"
+    [modal]="true"
+    appendTo="body"
+    [style]="{ width: '100vw',height:'88vh' }"
+    [breakpoints]="{ '960px': '95vw' }"
+    [draggable]="false"
+    [resizable]="false"
+    [maximizable]="true"
+
+>
+    <!-- <app-plan-information-page > </app-plan-information-page> -->
+     <app-plan-master-page></app-plan-master-page>
+</p-dialog>

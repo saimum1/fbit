@@ -1,0 +1,95 @@
+
+
+
+<div class="register-container">
+
+
+  <div class="card register-card">
+
+    <div class="register-grid">
+
+      <!-- USER CODE -->
+      <!-- <div class="field">
+      <label>Role Name *</label>
+      <input class="form-control" type="text" pInputText [(ngModel)]="role.roleName" />
+    </div> -->
+
+    <div class="field">
+      <label>Role Name <span class="text-red-500">*</span></label>
+
+      <input
+        type="text"
+        pInputText
+        class="w-full"
+        name="roleName"
+        [(ngModel)]="role.roleName"
+        required
+        #roleName="ngModel"
+        [ngClass]="{ 'ng-invalid ng-dirty': roleName.invalid && roleName.touched }"
+        />
+
+        @if (roleName.invalid && roleName.touched) {
+          <small class="p-error">
+            Role Name is required
+          </small>
+        }
+      </div>
+
+
+      <!-- EMAIL -->
+      <div class="field">
+        <label>Short Name *</label>
+        <input type="text" pInputText [(ngModel)]="role.shortName" />
+      </div>
+
+      <div class="field">
+        <label>Description</label>
+        <input type="text" pInputText [(ngModel)]="role.description" />
+      </div>
+
+      <!-- <div class="field">
+      <label>Permission Group</label>
+      <select
+        [(ngModel)]="role.PermissionGroupId"
+        class="block w-full px-3 py-1.5 text-sm border border-gray-300 rounded-md bg-white shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+        >
+        <option value=""  selected>Select a project</option>
+        <option *ngFor="let p of groups" [value]="p?.id">
+          {{p?.id       }} - {{p?.groupName}} ({{ p?.projects?.length }} projects)
+        </option>
+      </select>
+    </div>
+    -->
+
+
+    <div class="field">
+      <label>Permission Group</label>
+      <select
+        [(ngModel)]="role.PermissionGroupId"
+        class="block text-black bg-white w-full px-3 py-1.5 text-sm border border-gray-300 rounded-md  shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+        >
+        <option value="" selected>Select a project</option>
+        @for (p of groups; track p) {
+          <option [value]="p?.id">
+            {{p?.id}} - {{p?.groupName}}
+            ({{ getProjectNames(p?.projects) }})
+          </option>
+        }
+      </select>
+    </div>
+
+
+    @if (userStore.hasFunctionPermission('createrole')) {
+      <button
+        pButton
+        type="button"
+        label="{{ updateMode == true ? 'Update' : 'Create' }} Role"
+        class="p-button-success submit-btn"
+        (click)="submitRole()"
+        [loading]="showLoader">
+      </button>
+    }
+
+  </div>
+</div>
+</div>

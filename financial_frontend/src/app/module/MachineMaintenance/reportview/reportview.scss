@@ -1,0 +1,186 @@
+.report-container {
+  background-color: #ffffff !important;
+  font-family: Arial, sans-serif;
+  margin: 0 auto;
+  padding: 20px;
+  width: 100%;
+}
+
+.action-buttons {
+  margin-bottom: 10px;
+  text-align: right;
+}
+
+.btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+  background-color: #000;
+  color: white;
+}
+
+.pdf-content {
+  width: 190mm; /* Fits perfectly in A4 with 10mm margins */
+  margin: 0 auto;
+  padding: 0;
+  background-color: #ffffff !important;
+  box-shadow: none;
+  
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 10px; /* Reduced margin */
+  border-bottom: 2px solid #000;
+  padding-bottom: 8px;
+}
+
+.logo img { max-width: 100px; height: auto; display: block; }
+.title-section { flex: 1; text-align: center; }
+.title-section h1 { font-size: 18px; font-weight: bold; margin: 0 0 4px 0; color: #000; }
+.title-section h2 { font-size: 11px; font-weight: normal; margin: 0; color: #333; }
+
+/* Sections */
+.section-header {
+
+  color: black;
+  text-align: center  ;
+  padding: 5px 8px;
+  font-weight: bold;
+  font-size: 11px;
+  margin-top: 10px; /* Reduced top margin to compact page */
+  margin-bottom: 0;
+  text-transform: uppercase;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0;
+}
+
+td {
+  border: 1px solid #000;
+  padding: 6px 8px; /* Readable padding, not too small */
+  font-size: 14px; /* Readable font size */
+  line-height: 1.2;
+  color: #000;
+}
+
+.label {
+  background-color: #e8e8e8;
+  font-weight: 600;
+  color: #000;
+}
+.value {
+  background-color: #fff;
+  color: #333;
+}
+
+/* Layouts */
+.info-table td { width: 25%; }
+
+.problem-table td:first-child { width: 30%; }
+.problem-table td:nth-child(2),
+.problem-table td:nth-child(3) { width: 35%; }
+
+.approval-header {
+  background-color: #ffffff;
+  padding: 5px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+  border: 1px solid #000;
+  border-top: none;
+  color: #000;
+}
+.approval-table td { width: 50%; }
+.approval-table td.value {
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Status */
+.status-approved { color: #006400; }
+.status-pending { color: #b8860b; }
+.status-rejected { color: #cc0000; }
+
+/* =========================================
+   PRINT MEDIA QUERY
+   ========================================= */
+@media print {
+  @page {
+    margin: 8mm;
+    size: A4 portrait;
+    // height: 100vh;
+  }
+
+  body, html, .report-container {
+    background-color: white !important;
+    // margin: 0 !important;
+    // padding: 0 !important;
+    // width: 100% !important;
+    // height: 100vh;
+    font-size: 18px !important;
+
+  }
+
+  .action-buttons { display: none !important; }
+
+  .pdf-content {
+    width: 190mm !important;
+    // margin: 0 auto !important;
+    // padding: 0 !important;
+    background-color: white !important;
+    box-shadow: none !important;
+    display: flex;
+    flex-direction: column;
+    // height: 100vh;
+    font-size: larger !important;
+    gap: 3rem;
+    padding-top: 4rem !important;
+    margin-top: 4rem !important;
+  }
+
+  /* Force Colors */
+  td, .section-header, .label, .approval-header {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+
+@media print {
+
+  /* Hide EVERYTHING */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Show ONLY the PDF */
+  #pdf-content,
+  #pdf-content * {
+    visibility: visible;
+  }
+
+  /* Force it to top-left like body replacement */
+  #pdf-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 190mm;
+    margin: 0;
+    padding: 0;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+}

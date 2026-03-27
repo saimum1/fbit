@@ -1,0 +1,269 @@
+<p-tabs [(value)]="activeTab">
+  <p-tablist>
+    <p-tab value="bomCheck">BOM Check</p-tab>
+    <p-tab value="consumption">Consumption</p-tab>
+    <p-tab value="po">PO</p-tab>
+    <!-- <p-tab value="grn">GRN</p-tab>
+    <p-tab value="costing">Costing</p-tab> -->
+    <p-tab value="bom">BOM</p-tab>
+    <p-tab value="history">History</p-tab>
+    <p-tab value="image">Image</p-tab>
+  </p-tablist>
+
+  <p-tabpanels>
+    <p-tabpanel value="bomCheck">
+      <div class="overflow-y-auto overflow-x-hidden">
+        <table class="table-fixed w-full border-collapse border border-gray-300 text-sm">
+          <thead class="sticky top-0 bg-white z-10">
+            <tr>
+              <th class="border px-2 py-1">Main Cat</th>
+              <th class="border px-2 py-1">Sub Cat</th>
+              <th class="border py-1">Unit</th>
+              <th class="border px-2 py-1">Req Qty</th>
+              <th class="border px-2 py-1">Booked Qty</th>
+              <th class="border py-1">Blnc to book</th>
+              <th class="border py-1">PI Value</th>
+              <th class="border py-1">Rcv Qty</th>
+              <th class="border py-1">Blnc to Rcv</th>
+              <th class="border py-1">Issue Qty</th>
+              <th class="border py-1">Stock Blnc</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- LOADER -->
+            @if (showBomCheckLoader) {
+              <tr>
+                <td colspan="11" class="text-center py-6">
+                  <app-csloader></app-csloader>
+                </td>
+              </tr>
+            }
+
+            <!-- NO DATA -->
+            @if (!showBomCheckLoader && BOMdata?.length === 0) {
+              <tr>
+                <td colspan="11" class="text-center py-4 text-gray-500">No BOM data available.</td>
+              </tr>
+            }
+
+            <!-- DATA -->
+            @for (row of BOMdata; track row) {
+              <tr [hidden]="showBomCheckLoader">
+                <td class="border px-2 py-1 break-words">{{ row.mainCatName }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.subCat }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.uom }}</td>
+                <td class="border px-2 py-1 text-center">{{ row.reqQty }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.bookedQty }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.balanceToBook }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.piValue }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.rcvQty }}</td>
+                <td class="border px-2 py-1 text-center">{{ row.balanceToRcv }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.issueQty }}</td>
+                <td class="border px-1 py-1">{{ row.stockBlnc }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </p-tabpanel>
+
+    <p-tabpanel value="consumption">
+      <div class="grid grid-cols-12 gap-2">
+        <div class="col-span-4 col-start-2">
+          <button pButton type="button" label="Open Consumption Page" icon="pi pi-external-link"
+            class="p-button-sm" (click)="openConsumption()">
+          </button>
+        </div>
+      </div>
+    </p-tabpanel>
+
+
+    <p-tabpanel value="po">
+      <div class="overflow-y-auto overflow-x-hidden">
+        <table class="table-fixed w-full border-collapse border border-gray-300 text-sm">
+          <thead class="sticky top-0 bg-white z-10">
+            <tr>
+              <th class="border px-2 py-1">PO Name</th>
+              <th class="border px-2 py-1">PO Qty</th>
+              <th class="border py-1">Po Delivery</th>
+              <th class="border px-2 py-1">Delivery Lead</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- LOADER -->
+            @if (showPoLoader) {
+              <tr>
+                <td colspan="11" class="text-center py-6">
+                  <app-csloader></app-csloader>
+                </td>
+              </tr>
+            }
+
+            <!-- NO DATA -->
+            @if (!showPoLoader && PO?.length === 0) {
+              <tr>
+                <td colspan="11" class="text-center py-4 text-gray-500">No PO data available.</td>
+              </tr>
+            }
+
+            <!-- DATA -->
+            @for (row of PO; track row) {
+              <tr [hidden]="showPoLoader">
+                <td class="border px-2 py-1 break-words">{{ row.poName }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.orderQty }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.exfydate | date :"dd-MMM-yyyy"}}</td>
+                <td class="border px-2 py-1 text-center">{{ row.deliveryLead }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </p-tabpanel>
+    <p-tabpanel value="grn">
+      <p>Adjust your settings here.</p>
+    </p-tabpanel>
+    <p-tabpanel value="costing">
+      <p>Here is your profile information.</p>
+    </p-tabpanel>
+    <p-tabpanel value="bom">
+      <div class="overflow-y-auto overflow-x-hidden">
+        <table class="table-fixed w-full border-collapse border border-gray-300 text-sm">
+          <thead class="sticky top-0 bg-white z-10">
+            <tr>
+              <th class="border px-2 py-1">Main Cat</th>
+              <th class="border px-2 py-1">Sub Cat</th>
+              <th class="border py-1">Color</th>
+              <th class="border px-2 py-1">Size</th>
+              <th class="border px-2 py-1">Grmnt Qty</th>
+              <th class="border break-words py-1">Construction</th>
+              <th class="border break-words y-1">Compusition</th>
+              <th class="border py-1">Height</th>
+              <th class="border py-1">Shade</th>
+              <th class="border py-1">Line</th>
+              <th class="border py-1">Ply</th>
+              <th class="border py-1">Weaving</th>
+              <th class="border py-1">GSMBW</th>
+              <th class="border py-1">Fabric GSM BW</th>
+              <th class="border py-1">Cut Width</th>
+              <th class="border py-1">Shrinkage Length</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- LOADER -->
+            @if (showbomLoader) {
+              <tr>
+                <td colspan="11" class="text-center py-6">
+                  <app-csloader></app-csloader>
+                </td>
+              </tr>
+            }
+
+            <!-- NO DATA -->
+            @if (!showbomLoader && BOM?.length === 0) {
+              <tr>
+                <td colspan="11" class="text-center py-4 text-gray-500">No BOM data available.</td>
+              </tr>
+            }
+
+            <!-- DATA -->
+            @for (row of BOM; track row) {
+              <tr [hidden]="showbomLoader">
+                <td class="border px-2 py-1 break-words">{{ row.mainCat }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.subCat }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.color }}</td>
+                <td class="border px-2 py-1 text-center">{{ row.size }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.garmentsQty }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.construction }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.compusition }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.height }}</td>
+                <td class="border px-2 py-1 text-center">{{ row.shade }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.line }}</td>
+                <td class="border px-1 py-1">{{ row.ply }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.weaving }}</td>
+                <td class="border px-2 py-1 text-center">{{ row.gsmbw }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.fabricBWGSM }}</td>
+                <td class="border px-1 py-1">{{ row.cWidth }}</td>
+                <td class="border px-2 py-1 break-words">{{ row.shrinkageLength }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </p-tabpanel>
+    <p-tabpanel value="history">
+      <div class="overflow-y-auto overflow-x-hidden">
+        <table class="table-fixed w-full border-collapse border border-gray-300 text-sm">
+          <thead class="sticky top-0 bg-white z-10">
+            <tr>
+              <th class="border px-2 py-1">Checked Date</th>
+              <th class="border px-2 py-1">Physical Remarks</th>
+              <th class="border py-1">Missing Items</th>
+              <th class="border px-2 py-1">Extra Items</th>
+              <th class="border px-2 py-1">Color</th>
+              <th class="border px-2 py-1">Qty</th>
+              <th class="border px-2 py-1">Remarks</th>
+              <th class="border px-2 py-1">Checked By</th>
+              <th class="border py-1">Mer. Remarks</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <!-- LOADER ROW -->
+            @if (showloader) {
+              <tr>
+                <td colspan="9" class="text-center py-6">
+                  <app-csloader></app-csloader>
+                </td>
+              </tr>
+            }
+
+            <!-- NO DATA -->
+            @if (!showloader && MissingExtraHistory?.length === 0) {
+              <tr>
+                <td colspan="9" class="text-center py-4 text-gray-500">No data available for the selected
+                date.</td>
+              </tr>
+            }
+
+            <!-- DATA -->
+            @if (!showloader) {
+              @for (history of MissingExtraHistory; track history) {
+                @for (item of history.items; track item; let i = $index) {
+                  <tr>
+                    @if (i === 0) {
+                      <td [attr.rowspan]="history.items.length"
+                        class="border px-2 py-1 text-center">{{ history.addedDate |
+                      date:'dd-MMM-yyyy' }}</td>
+                    }
+                    @if (i === 0) {
+                      <td [attr.rowspan]="history.items.length"
+                      class="border px-2 py-1 text-center">{{ history.physicalRemarks }}</td>
+                    }
+                    <td class="border px-2 py-1">{{ item.missingItem }}</td>
+                    <td class="border px-2 py-1">{{ item.extraItem }}</td>
+                    <td class="border px-2 py-1">{{ item.color }}</td>
+                    <td class="border px-2 py-1 text-center">{{ item.qty }}</td>
+                    <td class="border px-2 py-1">{{ item.remarks }}</td>
+                    <td class="border px-2 py-1">{{ item.addedBy }}</td>
+                    <td class="border px-2 py-1"></td>
+                  </tr>
+                }
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    </p-tabpanel>
+    <p-tabpanel value="image">
+      <div class="flex justify-center items-center p-3">
+        @if (imageLoading) {
+          <app-csloader></app-csloader>
+        }
+        @if (!imageLoading) {
+          <img [src]="imageUrl" alt="Error in image loading"
+            class="max-w-full max-h-96 border rounded shadow" (error)="onImageError()" />
+        }
+      </div>
+    </p-tabpanel>
+  </p-tabpanels>
+</p-tabs>

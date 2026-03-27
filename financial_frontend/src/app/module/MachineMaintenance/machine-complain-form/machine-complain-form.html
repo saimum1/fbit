@@ -1,0 +1,90 @@
+<div class="form-container">
+  <p-toast></p-toast>
+
+  <form [formGroup]="form" class="custom-grid-form" >
+    <!-- Row 1 -->
+    <div class="grid-row">
+      <div class="field">
+        <label>Unit <span class="text-red-500">*</span></label>
+        <p-select [disabled]="isdisabled"       formControlName="unitId" [options]="unitOptions" placeholder="Select Unit" [filter]="true"></p-select>
+      </div>
+
+      <div class="field">
+        <label>Zone <span class="text-red-500">*</span></label>
+        <p-select  [disabled]="isdisabled" formControlName="zoneId" [options]="zoneOptions" placeholder="Select Zone" [disabled]="!form.get('unitId')?.value || isdisabled"></p-select>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="grid-row">
+      <div class="field">
+        <label>Machine <span class="text-red-500">*</span></label>
+        <p-select    formControlName="machineId" [options]="machineOptions" placeholder="Select Machine" [filter]="true" [disabled]="!form.get('zoneId')?.value || isdisabled"></p-select>
+      </div>
+
+
+    <div class="field">
+      <label>Operator </label>
+      <input
+        type="text"
+        pInputTextarea
+        formControlName="operatorName"   
+        [disabled]="isdisabled"
+        placeholder="Type operator name" />
+    </div>
+        </div>
+
+
+
+    <!-- Row 3 -->
+    <div class="grid-row">
+      <div class="field">
+        <label>Shift <span class="text-red-500">*</span></label>
+        <p-select  [disabled]="isdisabled" formControlName="shift" [options]="shifts" placeholder="Select Shift"></p-select>
+      </div>
+
+      <div class="field">
+        <label>Issue Type <span class="text-red-500">*</span></label>
+        <p-select [disabled]="isdisabled" formControlName="issueType" [options]="issueTypes" placeholder="Select Type"></p-select>
+      </div>
+    </div>
+
+    <!-- Row 4 (Date) -->
+    <div class="grid-row">
+       <div class="grid-row">
+          <div class="field">
+            <label>Date <span class="text-red-500">*</span></label>
+            <input type="datetime-local" [disabled]="isdisabled" formControlName="issueDate" class="p-inputtext p-component w-full">
+          </div>
+        </div>
+
+        <div class="field">
+            <label>Technician <span class="text-red-500">*</span></label>
+            <p-select [disabled]="isdisabled" formControlName="techassignedid" [options]="users" placeholder="Select technician" [filter]="true"></p-select>
+        </div>
+    </div>
+    <!-- Description -->
+    <div class="field full-width">
+      <label>Description <span class="text-red-500">*</span></label>
+      <textarea  pInputTextarea formControlName="issueDescription" rows="4" placeholder="Describe the issue..."></textarea>
+    </div>
+
+    <!-- Buttons -->
+    <div class="button-row">
+      <p-button   [disabled]="isdisabled"   label="Cancel" icon="pi pi-times" class="p-button-outlined" (click)="saved.emit()"></p-button>
+      
+      <!-- Using the isUpdateMode variable -->
+      <p-button 
+        [disabled]="isdisabled"
+        [label]="isUpdateMode ? 'Update' : 'Save Record'" 
+        icon="pi pi-check" 
+        (click)="save()" 
+        [loading]="isLoading">
+      </p-button>
+    </div>
+
+  </form>
+</div>
+
+<p-confirmDialog appendTo="body"></p-confirmDialog>
+

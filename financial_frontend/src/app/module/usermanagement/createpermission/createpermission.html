@@ -1,0 +1,226 @@
+<div class="create-permission-root">
+
+  <!-- ===== Permission Groups Table ===== -->
+  <div class="card mb-6">
+    <p-table
+      #dt
+      [value]="filteredGroups"
+      [paginator]="true"
+      [rows]="10"
+      responsiveLayout="scroll"
+      styleClass="p-datatable-sm p-datatable-striped"
+      currentPageReportTemplate="Showing {first} to {last} of {totalRecords}"
+      [rowsPerPageOptions]="[10, 25, 50]"
+      [showCurrentPageReport]="true"
+    >
+      <!-- Caption -->
+      <ng-template #caption>
+   
+          <div class="flex gap-2 items-center justify-between bg-red  w-full sm:w-auto">
+            <!-- Project Filter -->
+            <p-select
+              [options]="projectFilterOptions"
+              optionLabel="label"
+              optionValue="value"
+              placeholder="Filter by Project"
+              filter="true"
+              [(ngModel)]="selectedProjectFilter"
+              (onChange)="applyProjectFilter()"
+              class="w-60"
+            ></p-select>
+
+            <button
+              pButton
+              label="New Group"
+              class="p-button-success"
+              (click)="openCreateDialog()"
+            ></button>
+          </div>
+      </ng-template>
+
+      <!-- Header -->
+      <ng-template #header>
+        <tr>
+          <th>ID</th>
+          <th>Group Name</th>
+          <th>Created At</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+
+      <!-- Body -->
+      <ng-template #body let-g>
+        <tr>
+          <td>{{ g.id ?? '-' }}</td>
+          <td>
+            <a href="javascript:void(0)" (click)="toggleGroupCollapse(g)">
+              {{ g.groupName }}
+            </a>
+          </td>
+          <td>{{ g.createdAt ? (g.createdAt | date:'dd-MMM-yyyy HH:mm') : '-' }}</td>
+          <td>
+            <div class="flex gap-2">
+              <p-button
+                label="Edit"
+                icon="pi pi-pencil"
+                styleClass="p-button-warning"
+                (click)="editGroup(g)"
+              ></p-button>
+
+              @if (userStore.hasFunctionPermission('can_delete')) {
+                <p-button
+                  label="Delete"
+                  icon="pi pi-trash"
+                  styleClass="p-button-danger"
+                  (click)="deleteGroup(g)"
+                ></p-button>
+              }
+
+              <p-button
+                label="Duplicate"
+                icon="pi pi-copy"
+                styleClass="p-button-info"
+                (click)="duplicateGroup(g)"
+              ></p-button>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Expanded Row -->
+        <tr *ngIf="g.id && !groupsCollapsed[g.id]">
+          <td colspan="4" class="p-3 border-top">
+            <strong>Group:</strong> {{ g.groupName }}
+            <div class="mt-2 text-500">
+              Assigned projects and menus can be displayed here
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <!-- Empty -->
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="4" class="text-center text-500 py-4">
+            @if (loading) {
+              <app-csloader></app-csloader>
+            } @else {
+              No permission groups available.
+            }
+          </td>
+        </tr>
+      </ng-template>
+
+    </p-table>
+  </div>
+
+  <!-- ===== Create/Edit Dialog ===== -->
+  <p-dialog
+    header="{{ editingGroupId ? 'Edit Permission Group' : 'Create Permission Group' }}"
+    [(visible)]="showCreateForm"
+    [modal]="true"
+    [style]="{ width: '90vw' }"
+    [breakpoints]="{ '960px': '95vw' }"
+    [draggable]="false"
+    [resizable]="false"
+  >
+    <div class="form-grid mt-2 mb-4">
+      <div class="field flex items-center gap-4">
+        <label>Group Name</label>
+        <input
+          type="text"
+          class="p-inputtext p-component pl-10 flex-1 w-[25rem]"
+          [(ngModel)]="groupName"
+          placeholder="Enter group name"
+        />
+      </div>
+    </div>
+
+    <hr class="my-4" />
+
+    <div>
+      <h4>Projects (select one or more)</h4>
+
+      @if (projects.length === 0) {
+        <div class="text-500">No projects available.</div>
+      }
+
+      @for (p of selectedProjects; track p) {
+        <div class="project-block border rounded mb-3 p-3">
+          <div class="project-header flex items-center justify-between">
+            <label class="flex items-center cursor-pointer">
+              <input type="checkbox" [(ngModel)]="p.checked" (ngModelChange)="toggleProject(p)" />
+              <strong class="ml-2">{{ p.projectName }}</strong>
+            </label>
+            <button
+              pButton
+              type="button"
+              class="p-button-text p-mr-2"
+              (click)="toggleProjectCollapsed(p)"
+            >
+              {{ p.collapsed == false ? 'Expand' : 'Collapse' }}
+            </button>
+          </div>
+
+          @if (p.collapsed == false) {
+            <div class="mt-3 pl-4">
+              @if (!p.menus || p.menus.length === 0)
+                {<div class="text-500">No menus for this project.</div>}
+              @for (m of p.menus; track m) {
+                <div class="menu-row border-b py-2">
+                  <div class="flex items-start gap-3 w-full">
+                    <div style="min-width: 220px;">
+                      <label class="flex items-center">
+                        <input type="checkbox" [(ngModel)]="m.checked" (ngModelChange)="toggleMenu(p,m)" />
+                        <span class="ml-2">{{ m.name }}</span>
+                      </label>
+                    </div>
+
+                    <div class="flex-1">
+                      <label class="block text-sm text-600 mb-2">Permissions</label>
+                      @if (m.availablePermissions.length === 0)
+                     {   <div class="text-sm text-400 italic">
+                          No function permission keys defined for this menu.
+                        </div>}
+                      <div class="flex flex-wrap gap-4">
+                        @for (key of m.availablePermissions; track key) {
+                          <label class="flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-md border border-gray-300 hover:bg-gray-100 text-800">
+                            <input type="checkbox"
+                              [checked]="isKeyChecked(m, key)"
+                              (change)="updatePermissionKeys(m, key, $any($event.target).checked)"
+                            />
+                            <span class="text-sm">{{ key }}</span>
+                          </label>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      <div class="mt-4 flex gap-2 justify-end">
+        @if (userStore.hasFunctionPermission('can_Create_Update')) {
+          <button
+            pButton
+            type="button"
+            [label]="editingGroupId ? 'Update Group' : 'Create Group'"
+            class="p-button-success"
+            (click)="submitCreateGroup()"
+          ></button>
+        }
+        <button
+          pButton
+          type="button"
+          label="Cancel"
+          class="p-button-secondary"
+          (click)="showCreateForm=false; editingGroupId=null; resetSelectedProjects()"
+        ></button>
+      </div>
+    </div>
+  </p-dialog>
+
+  <p-confirmDialog appendTo="body"></p-confirmDialog>
+</div>

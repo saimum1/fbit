@@ -1,0 +1,182 @@
+
+
+<div class="card" >
+  <p-table
+    #dt
+    [value]="viewrows"
+    [paginator]="true"
+    [rows]="10"
+
+    styleClass="p-datatable-sm p-datatable-striped bg-transparent "
+    [showCurrentPageReport]="true"
+    responsiveLayout="scroll"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+    [rowsPerPageOptions]="[10, 25, 50]"
+        [globalFilterFields]="[
+          'compId',
+          'zoneId',
+          'machineID',
+          'operatorId',
+          'shift',
+          'issueType',
+          'issueDescription',
+          'status',
+          'techInChargeId'
+        ]"
+    >
+    <!-- Caption: Search & Filters -->
+    <ng-template #caption>
+      <div class="flex flex-wrap gap-2 items-center justify-between">
+        <p-icon-field class="w-full sm:w-80">
+          <p-inputicon class="pi pi-search" />
+          <input
+            pInputText
+            type="text"
+            (input)="onGlobalFilter(dt, $event)"
+            placeholder="Search machine-complain..."
+            class="w-full"
+            />
+          </p-icon-field>
+
+          <p-datepicker
+            [(ngModel)]="fromDate"
+            placeholder="From date"
+            (onSelect)="filterByDateRange()"
+            showIcon
+          ></p-datepicker>
+
+          <p-datepicker
+            [(ngModel)]="toDate"
+            placeholder="To date"
+            (onSelect)="filterByDateRange()"
+            showIcon
+          ></p-datepicker>
+
+          <button
+            pButton
+            icon="pi pi-trash"
+            label="Clear"
+            severity="danger"
+            (click)="clearDateFilter()"
+          ></button>
+
+          @if (userStore.hasFunctionPermission('machineComplainlistCreate')) {
+            <button
+              pButton
+              icon="pi pi-plus"
+              label="Create"
+              (click)="openForm()"
+            ></button>
+          }
+        </div>
+      </ng-template>
+
+      <!-- Table Header -->
+      <ng-template #header>
+        <tr>
+          <th pSortableColumn="compId">Serial<p-sortIcon field="compId"></p-sortIcon></th>
+          <th pSortableColumn="compId">Id<p-sortIcon field="compId"></p-sortIcon></th>
+          <th pSortableColumn="compId">Unit<p-sortIcon field="compId"></p-sortIcon></th>
+          <th pSortableColumn="zoneId">Zone<p-sortIcon field="zoneId"></p-sortIcon></th>
+          <th pSortableColumn="machineID">Machine ID<p-sortIcon field="machineID"></p-sortIcon></th>
+          <th pSortableColumn="operatorId">Operator<p-sortIcon field="operatorId"></p-sortIcon></th>
+          <th pSortableColumn="shift">Shift<p-sortIcon field="shift"></p-sortIcon></th>
+          <th pSortableColumn="issueType">Issue Type<p-sortIcon field="issueType"></p-sortIcon></th>
+          <th pSortableColumn="issueDescription">Issue Description<p-sortIcon field="issueDescription"></p-sortIcon></th>
+          <th pSortableColumn="status">Status<p-sortIcon field="status"></p-sortIcon></th>
+          <!-- <th pSortableColumn="techInChargeId">Tech In-Charge<p-sortIcon field="techInChargeId"></p-sortIcon></th> -->
+          <th pSortableColumn="issueDate">Complain Date<p-sortIcon field="issueDate"></p-sortIcon></th>
+          <th pSortableColumn="issueDate">Issue Date<p-sortIcon field="issueDate"></p-sortIcon></th>
+          <th pSortableColumn="repairStartTime">Machine Downtime<p-sortIcon field="repairStartTime"></p-sortIcon></th>
+          <th pSortableColumn="repairStartTime">Repair Start<p-sortIcon field="repairStartTime"></p-sortIcon></th>
+          <th pSortableColumn="repairEndTime">Repair End<p-sortIcon field="repairEndTime"></p-sortIcon></th>
+          <th pSortableColumn="repairEndTime">Created By<p-sortIcon field="repairEndTime"></p-sortIcon></th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+
+      <!-- Table Body -->
+      @if (viewrows.length > 0) {
+        <ng-template #body let-r ; let-i="rowIndex">
+          <tr>
+            <td>{{i+1}}</td>
+            <!-- <td>{{'MC'+'_'+ r.displaySlNo + '_' + (r.createdDate | date:'ddMMyyy') }}</td> -->
+            <td>{{ r.compId }}</td>
+            <td>{{ r.unitName }}</td>
+            <td>{{ r.zoneName }}</td>
+            <td>{{ r.machineCode }}</td>
+            <td>{{ r.operatorName }}</td>
+            <td>{{ r.shift }}</td>
+            <td>{{ r.issueType }}</td>
+            <td>{{ r.issueDescription }}</td>
+            <td>{{ r.status }}</td>
+           <td>{{ r.createdDate | date:'dd-MMM-yyyy HH:mm' }}</td>
+            <td>{{ r.issueDate | date:'dd-MMM-yyyy HH:mm' }}</td>
+            <td class="text-red-600 ">
+              {{ r.agingText }}
+            </td>
+            <td>{{ r.repairStartTime }}</td>
+            <td>{{ r.repairEndTime }}</td>
+            <td>{{ r.createdBy }}</td>
+            <!-- Actions -->
+            <td >
+              <div class="flex gap-2">
+                @if (userStore.hasFunctionPermission('machineComplainlistEdit')) {
+                  <button
+                    pButton
+                    icon="pi pi-pencil"
+                    severity="secondary"
+                    size="small"
+                    (click)="editRow(r)"
+                  ></button>
+                }
+                @if (userStore.hasFunctionPermission('machineComplainlistDelete') && r.status != 'Completed' && r.status != 'InProgress') {
+                  <button
+                    pButton
+                    icon="pi pi-trash"
+                    severity="danger"
+                    size="small"
+                    (click)="deleteRow(r.compId)"
+                  ></button>
+                }
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      } @else {
+        <tbody>
+          <tr>
+            @if (loading) {
+              <app-csloader></app-csloader>
+            }
+            <td colspan="3" class="px-6 py-4 text-center text-sm text-gray-500">
+              {{ loading ? '' : 'No projects available.' }}
+            </td>
+          </tr>
+        </tbody>
+      }
+
+
+    </p-table>
+
+    <!-- Form Dialog -->
+    <p-dialog
+      header="{{ isEditMode ? 'Edit Machine Complain' : 'Create Machine Complain' }}"
+      [(visible)]="showForm"
+      [modal]="true"
+      [style]="{ width: '50vw' }"
+      [breakpoints]="{ '960px': '95vw' }"
+      [draggable]="false"
+      [resizable]="false"
+      >
+      <!-- Your child form component will go here -->
+      <app-machine-complain-form
+        [data]="selectedRow"
+        [isEdit]="isEditMode"
+        (saved)="onFormSaved()"
+      ></app-machine-complain-form>
+
+    </p-dialog>
+  </div>
+
+

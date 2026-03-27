@@ -1,0 +1,271 @@
+<div class="min-h-screen bg-white sm:p-6 lg:p-6">
+    <!-- GRID BACKGROUND EFFECT -->
+    <div class="absolute"></div>
+
+    <div class="relative max-w-7xl mx-auto space-y-6">
+        <!-- TITLE -->
+        <div class="flex justify-center pb-12">
+            <div class="border border-gray-400 px-6 py-2 font-bold text-sm bg-gray-100 rounded">STYLE WISE YARN & (RM) NOC</div>
+        </div>
+
+        <!-- TOP INFO -->
+        <div class="grid grid-cols-2 gap-4 text-xs">
+            <!-- LEFT INFO -->
+            <div class="space-y-1">
+                <div><span class="font-bold">Buyer :</span> {{this.selectedStyle?.BuyerName}}</div>
+                <div><span class="font-bold">Style :</span> {{this.selectedStyle?.StyleName}}</div>
+                <div><span class="font-bold">Supplier :</span> {{this.selectedStyle?.SupplierName}}</div>
+                <div><span class="font-bold">QTY / PCS :</span> {{this.selectedStyle?.StyleQty}}</div>
+            </div>
+
+            <!-- RIGHT INFO -->
+            <div class="text-right space-y-1">
+                <div><span class="font-bold">Factory Name : </span> <p-select [options]="companylist" optionLabel="CompanyName" optionValue="CompanyId" filter="true" placeholder="Factory Name" class="w-[10rem]" /></div>
+                <div><span class="font-bold">Date :</span> 21/01/26</div>
+            </div>
+        </div>
+
+        <div class="flex gap-1 text-xs">
+            <p-select
+                [options]="buyerlist"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Buyer"
+                filter="true"
+                class="w-[14rem]"
+                [virtualScroll]="true"
+                [virtualScrollItemSize]="38"
+                [(ngModel)]="formData.buyer"
+                (onChange)="onBuyerChange($event.value)"
+            >
+            </p-select>
+
+            <p-select [options]="styleslist" optionLabel="StyleName" placeholder="Style" filter="true" [virtualScroll]="true" [virtualScrollItemSize]="38" class="w-[14rem]" [(ngModel)]="selectedStyle" (onChange)="onStyleSelect($event)"> </p-select>
+        </div>
+
+        <!--Section 1,2 MAIN TABLE + YARN DETAIL -->
+        <div class="grid grid-cols-4 gap-4">
+            <!-- Section 1 -->
+            <div class="col-span-3">
+                <div class="bg-gray-50 p-3 rounded-lg border border-gray-300">
+                    <!-- Wrapper for fixed height -->
+                    <div class="h-[80vh] overflow-y-auto border border-gray-300"> 
+                        <table class="min-w-full border-collapse text-sm">
+                            <thead class="bg-gray-200 sticky top-0 z-10">
+                                <tr>
+                                    <th class="px-3 py-2 text-left font-semibold uppercase border">Sub Category</th>
+                                    <th class="px-3 py-2 text-left font-semibold uppercase border">Color Name</th>
+                                    <th class="px-3 py-2 text-left font-semibold uppercase border">Use For</th>
+                                    <th class="px-3 py-2 text-right font-semibold uppercase border">Consumption (LBS)</th>
+                                    <th class="px-3 py-2 text-right font-semibold uppercase border">Recv (LBS)</th>
+                                    <th class="px-3 py-2 text-right font-semibold uppercase border">Blnc (LBS)</th>
+                                    <th class="px-3 py-2 text-right font-semibold uppercase border">NOC (LBS)  </th>
+                                    <th class="px-3 py-2 text-right font-semibold uppercase border ">NOC Extra/Short</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr *ngFor="let item of subcategoryList; trackBy: trackByStyle" class="hover:bg-gray-100">
+                                    <td class="px-3 py-1 border">{{ item.subcatname }}</td>
+
+                                    <td class="px-3 py-1 border">{{ item.colorname }}</td>
+
+                                    <td class="px-3 py-1 border">{{ item.usefor || '-' }}</td>
+
+                                    <td class="px-3 py-1 border text-right">{{ item.consumption_lbs | number:'1.2-2' }}</td>
+
+                                    <td class="px-3 py-1 border text-right">{{ item.TotalRcvQty | number:'1.2-2' }}</td>
+
+                                    <td class="px-3 py-1 border text-right">{{ (item.consumption_lbs - item.TotalRcvQty) | number:'1.2-2' }}</td>
+
+                                    <td class="px-3 py-1 border text-right">
+                                        <input type="number" [(ngModel)]="item.noc_lbs" class="w-full text-right border rounded  text-sm" />
+                                    </td>
+
+                                <td class="px-3 py-1 border text-right">
+                                                                            {{
+                                            (!item.noc_lbs || item.noc_lbs === 0)
+                                            ? 0
+                                            : (item.consumption_lbs - item.noc_lbs) | number:'1.2-2'
+                                        }}
+                                                                        </td>
+                            
+                            
+                            </tr>
+                            </tbody>
+
+                            <tbody *ngIf="loader">
+                                <tr>
+                                    <td colspan="8" class="text-center py-6">
+                                        <app-csloader></app-csloader>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tbody *ngIf="!loader && (!subcategoryList || subcategoryList.length === 0)">
+                                <tr>
+                                    <td colspan="10" class="text-center py-4 text-gray-500">No data available.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!--Section 2 YARN DETAIL -->
+            <div class="flex gap-4">
+                <div class="flex-1">
+                </div>
+                <div class="w-64">
+                    <div class="border border-gray-300 rounded-lg text-xs bg-white">
+                        <div class="text-center font-bold border-b border-gray-300 py-2 bg-gray-100">PARTS NAME</div>
+
+                        <table class="min-w-full border-collapse">
+                            <tbody>
+                                <tr *ngFor="let part of partsList" class="hover:bg-gray-50">
+                                    <td class="px-3 py-2 border border-gray-300 text-left text-sm">{{ part.name }}</td>
+
+                                    <td class="px-2 py-1 border border-gray-300 text-right">
+                                        <input type="number" [(ngModel)]="part.value" class="w-full text-right outline-none text-blue-600 font-semibold" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM SECTION -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <!-- PROCESS WISE WASTAGE -->
+           <div class="col-span-1">
+  <div class="bg-gray-50 p-3 rounded-lg border border-gray-300">
+    <h6 class="text-xs font-semibold mb-2">Process Wise Wastage</h6>
+    <table class="min-w-full border border-gray-300 border-collapse">
+      <thead class="bg-gray-200 border-b border-gray-300">
+        <tr>
+          <th class="px-3 py-1 border border-gray-300 text-left text-xs font-medium text-gray-700 uppercase"></th>
+          <th class="px-3 py-1 border border-gray-300 text-right text-xs font-medium text-gray-700 uppercase">%</th>
+          <th class="px-3 py-1 border border-gray-300 text-right text-xs font-medium text-gray-700 uppercase">Lot no.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of processWastage" class="hover:bg-gray-50">
+          <td class="px-3 py-1 border border-gray-300 text-left text-sm">{{ item.name }} Wastage</td>
+
+          <td class="px-2 py-1 border border-gray-300 text-right">
+            <input type="number" [(ngModel)]="item.percent"
+                   class="w-full text-right outline-none text-blue-600 font-semibold" />
+          </td>
+
+          <td class="px-2 py-1 border border-gray-300 text-right">
+            <input type="number" [(ngModel)]="item.lot"
+                   class="w-full text-right outline-none text-blue-600 font-semibold" />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+          
+
+            <div *ngFor="let color of sizewisepcs"
+                class="bg-gray-50 p-3 rounded-lg border border-gray-300">
+
+            <h6 class="text-xs font-semibold mb-2 text-center">
+                Size-wise Weight
+            </h6>
+
+            <div class="text-center font-semibold mb-3">
+                Garment Color - {{ color.color_name }}
+            </div>
+
+            <table class="w-full border border-gray-300 border-collapse text-xs">
+
+                <thead class="bg-gray-200">
+                <tr>
+                    <th class="px-3 py-1 border text-left">Size</th>
+                    <th class="px-3 py-1 border text-right">Pcs</th>
+                    <th class="px-3 py-1 border text-right">Dz/Wt</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr *ngFor="let s of color.sizes" class="hover:bg-gray-50">
+
+                    <!-- Size Name -->
+                    <td class="px-3 py-1 border font-medium">
+                    {{ s.size_name }}
+                    </td>
+
+                    <!-- Total Qty -->
+                    <td class="px-3 py-1 border text-right">
+                    {{ s.total_qty }}
+                    </td>
+
+                    <!-- Input -->
+                    <td class="px-2 py-1 border text-right">
+                    <input
+                        type="number"
+                        [(ngModel)]="s.dzwt"
+                        class="w-full text-right outline-none text-blue-600 font-semibold"
+                    />
+                    </td>
+
+                </tr>
+
+                <!-- Totals Row -->
+                <tr class="bg-gray-100 font-semibold">
+                    <td class="px-3 py-1 border">Total</td>
+                    <td class="px-3 py-1 border text-right">
+                    {{ getTotalQty(color) | number:'1.2-2' }}
+                    </td>
+                    <td class="px-3 py-1 border text-right">
+                    {{ getTotalDzWt(color) | number:'1.2-2' }}
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+            </div>
+
+
+        </div>
+
+       
+        <!-- FOOTER -->
+        <div class="flex justify-between items-center text-xs pt-4">
+            <div>
+                <div>Consumption Made By : <b>KAMRUL</b></div>
+                <div>NOC Made By : <b>ANOWER</b></div>
+            </div>
+        </div>
+
+        <div class="flex justify-center items-center gap-10 text-xs pt-4">
+            <div class="flex flex-col items-center">
+                <div></div>
+                <div style="width: 13rem; border-bottom: 1px solid rgba(43, 42, 42, 0.522)"></div>
+                <div>YC</div>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <div></div>
+                <div style="width: 13rem; border-bottom: 1px solid rgba(43, 42, 42, 0.522)"></div>
+                <div>AGM(TECH)</div>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <div></div>
+                <div style="width: 13rem; border-bottom: 1px solid rgba(43, 42, 42, 0.522)"></div>
+                <div>D.GM(TECH)</div>
+            </div>
+        </div>
+
+        <div class="flex gap-3 justify-end pt-4">
+            <button class="bg-green-600 text-white px-6 py-1 rounded">Save</button>
+            <button class="bg-blue-600 text-white px-6 py-1 rounded" (click)="submit()">Submit</button>
+        </div>
+    </div>
+</div>

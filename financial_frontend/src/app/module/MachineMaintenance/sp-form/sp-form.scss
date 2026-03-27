@@ -1,0 +1,71 @@
+.sp-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px 20px;
+}
+.sp-form {
+  overflow-x: hidden;
+}
+@media (min-width: 768px) {
+  .sp-form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.sp-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.sp-field-full {
+  grid-column: 1 / -1;
+}
+.sp-label {
+  font-weight: 600;
+  line-height: 1.2;
+}
+.sp-parts-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px 16px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+@media (min-width: 768px) {
+  .sp-parts-row {
+    grid-template-columns: 1.2fr 0.6fr auto;
+  }
+}
+.sp-qty :host ::ng-deep .p-inputnumber-input {
+  text-align: center;
+}
+:host ::ng-deep .qty-input {
+  max-width: 130px;
+}
+:host ::ng-deep .qty-input .p-inputnumber-input {
+  width: 100%;
+}
+:host ::ng-deep .sp-save-btn {
+  border-color: #7DD3A3;
+}
+:host ::ng-deep .sp-save-btn:hover {
+  background: #6BC98F;
+  border-color: #6BC98F;
+}
+:host ::ng-deep .p-select,
+:host ::ng-deep .p-inputtextarea,
+:host ::ng-deep .p-inputnumber {
+  width: 100%;
+}
+:host ::ng-deep .p-select-panel {
+  max-width: 100%;
+}
+:host ::ng-deep .p-select-item {
+  white-space: normal;
+  word-break: break-word;
+}
+:host ::ng-deep .p-select-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,7 @@
+:host ::ng-deep .border-missing .p-multiselect {
+    box-shadow: 0 0 0 2px #ef4444 !important;
+}
+
+:host ::ng-deep .border-extra .p-multiselect {
+    box-shadow: 0 0 0 2px #facc15 !important;
+}

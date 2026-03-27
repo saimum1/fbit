@@ -1,0 +1,162 @@
+
+<p-confirmDialog appendTo="body"></p-confirmDialog>
+
+<div class="card">
+
+  <!-- TABLE -->
+  <p-table
+    #dt
+    [value]="zones"
+    [loading]="loading"
+    [paginator]="true"
+    [rows]="10"
+    styleClass="p-datatable-sm"
+    [showCurrentPageReport]="true"
+    responsiveLayout="scroll"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+    [rowsPerPageOptions]="[10, 25, 50]"
+    [globalFilterFields]="['zoneName', 'unitName', 'isActive']"
+    >
+    <!-- Caption: Search & Create -->
+    <ng-template #caption>
+      <div class="flex flex-wrap gap-2 items-center justify-between mb-3">
+        <p-icon-field class="w-full sm:w-80">
+          <p-inputicon class="pi pi-search"></p-inputicon>
+          <input
+            pInputText
+            type="text"
+            (input)="onGlobalFilter(dt, $event)"
+            placeholder="Search zone..."
+            class="w-full"
+            />
+          </p-icon-field>
+
+          <button
+            pButton
+            icon="pi pi-plus"
+            label="New Zone"
+            (click)="openCreate()"
+          ></button>
+        </div>
+      </ng-template>
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Sl</th>
+          <th>Zone Name</th>
+          <th>Unit</th>
+          <th>Status</th>
+          <th class="text-center" style="width:120px">Action</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-zone let-i="rowIndex">
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>{{ zone.zoneName }}</td>
+          <td>{{ zone.unitName }}</td>
+          <td>
+            <span
+              class="font-semibold"
+              [class.text-green-600]="zone.isActive"
+              [class.text-red-600]="!zone.isActive"
+              >
+              {{ zone.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td class="text-center">
+            <i
+              class="pi pi-pencil text-blue-600 cursor-pointer mr-3"
+              pTooltip="Edit"
+              (click)="openEdit(zone)"
+            ></i>
+            <i
+              class="pi pi-trash text-red-600 cursor-pointer"
+              pTooltip="Delete"
+              (click)="confirmDelete(zone)"
+            ></i>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- CREATE / EDIT DIALOG -->
+  <p-dialog
+    [(visible)]="showDialog"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [style]="{ width: '95%', maxWidth: '420px' }"
+    header="{{ editingId ? 'Edit Zone' : 'Create Zone' }}"
+    >
+
+    <form [formGroup]="zoneForm" style="width: 100% ! important; display:  flex;flex-direction: column ;gap: 1rem; justify-content: flex-start;">
+
+      <!-- Unit Dropdown -->
+      <div class="field col-12 sm:col-12" >
+        <label>Unit <span class="text-red-500">*</span></label>
+        <p-select
+          [disabled]="isDisabled"
+          formControlName="unitId"
+          name="unitId"
+          [options]="unitOptions"
+          placeholder="Select Unit"
+          [filter]="true"
+        ></p-select>
+        @if (zoneForm.get('unitId')?.invalid && zoneForm.get('unitId')?.touched) {
+          <small
+            class="p-error"
+            >
+            Unit is required
+          </small>
+        }
+      </div>
+
+      <!-- Zone Name -->
+      <div class="field col-12 sm:col-12">
+        <label>Zone Name <span class="text-red-500">*</span></label>
+        <input
+          pInputText
+          formControlName="zoneName"
+          name="zoneName"
+          placeholder="Enter zone name"
+          />
+          @if (zoneForm.get('zoneName')?.invalid && zoneForm.get('zoneName')?.touched) {
+            <small
+              class="p-error"
+              >
+              Zone name is required
+            </small>
+          }
+        </div>
+
+        <!-- Active Checkbox -->
+        <div class="field-checkbox col-12 sm:col-12 flex items-center">
+          <p-checkbox binary="true" formControlName="isActive" name="isActive"></p-checkbox>
+          <label class="ml-2">Active</label>
+        </div>
+
+        <!-- Buttons -->
+        <div class="col-12 flex justify-end gap-2 mt-2">
+          <button
+            pButton
+            type="button"
+            label="Cancel"
+            class="p-button-text"
+            icon="pi pi-times"
+            (click)="closeDialog()"
+          ></button>
+
+          <button
+            pButton
+            type="button"
+            label="{{ editingId ? 'Update' : 'Save' }}"
+            icon="pi pi-check"
+            [disabled]="zoneForm.invalid"
+            (click)="save()"
+          ></button>
+        </div>
+
+      </form>
+    </p-dialog>

@@ -1,0 +1,93 @@
+<form [formGroup]="SpForm" class="p-fluid sp-form">
+    <div class="sp-form-grid">
+     
+      <!-- <div class="sp-form-row" style="display: flex; align-items: flex-end; gap: 1rem" *ngIf="pageType.toLowerCase() === 'techincharge' "> -->
+            <!-- Unit select -->
+            <div class="sp-field-group" *ngIf="pageType.toLowerCase() === 'techincharge' ">
+                <label class="sp-label">Unit <span class="text-red-500">*</span></label>
+                <p-select [disabled]="false" formControlName="unitId" [options]="unitOptions" placeholder="Select Unit" [filter]="true"> </p-select>
+            </div>
+
+            <!-- Zone select -->
+            <div class="sp-field-group" *ngIf="pageType.toLowerCase() === 'techincharge' ">
+                <label class="sp-label">Zone <span class="text-red-500">*</span></label>
+                <p-select [disabled]="!zoneOptions.length" formControlName="zoneId" [options]="zoneOptions" placeholder="Select Zone"> </p-select>
+            </div>
+
+            <!-- Machine select -->
+            <div class="sp-field-group" *ngIf="pageType.toLowerCase() === 'techincharge' ">
+                <label class="sp-label">Machine <span class="text-red-500">*</span></label>
+                <p-select [disabled]="!machineOptions.length" formControlName="machineId" [options]="machineOptions" placeholder="Select Machine"> </p-select>
+            </div>
+        <!-- </div> -->
+
+
+
+
+        <div class="sp-field-group" *ngIf="pageType.toLowerCase() !== 'techincharge'">
+            <label class="sp-label">Unit</label>
+            <input pInputText [value]="unitDisplay || 'N/A'" readonly />
+        </div>
+        <div class="sp-field-group" *ngIf="pageType.toLowerCase() !== 'techincharge'">
+            <label class="sp-label">Machine</label>
+            <input pInputText [value]="machineDisplay || 'N/A'" readonly />
+        </div>
+
+        <div class="sp-field-group sp-field-full">
+            <label class="sp-label">Damage Part <span class="text-red-500">*</span></label>
+            <textarea pInputTextarea rows="3" formControlName="damagePart"></textarea>
+        </div>
+        <div class="sp-field-group sp-field-full">
+            <label class="sp-label">Problem Description <span class="text-red-500">*</span></label>
+            <textarea pInputTextarea rows="3" formControlName="problemDescription"></textarea>
+        </div>
+        <div class="sp-field-group sp-field-full">
+            <label class="sp-label">Root Cause <span class="text-red-500">*</span></label>
+
+            <textarea pInputTextarea rows="3" formControlName="rootCause"></textarea>
+        </div>
+        <div class="sp-field-group">
+            <label class="sp-label">Parts Available Inhouse? <span class="text-red-500">*</span></label>
+            <p-select formControlName="availableInHouse" [options]="yesNoOptions"></p-select>
+        </div>
+        <div class="sp-field-group">
+            <label class="sp-label">Repairable Inhouse? <span class="text-red-500">*</span></label>
+            <p-select formControlName="repairableInHouse" [options]="yesNoOptions"></p-select>
+        </div>
+        <div class="sp-field-group">
+            <label class="sp-label">Purchase New? <span class="text-red-500">*</span></label>
+            <p-select formControlName="purchaseNew" [options]="yesNoOptions"></p-select>
+        </div>
+        <div class="sp-field-group">
+            <label class="sp-label">Reason of Damage <span class="text-red-500">*</span></label>
+            <p-select formControlName="partsPriority" [options]="damageReasons"></p-select>
+        </div>
+    </div>
+
+    <!-- Spare Parts -->
+    <h5 class="mt-4">Spare Parts</h5>
+    <div formArrayName="spareParts">
+        @for (sp of sparePartsArray.controls; track sp; let i = $index) {
+        <div [formGroupName]="i" class="sp-parts-row">
+            <div class="sp-field-group">
+                <label class="sp-label">Parts List</label>
+                <p-select formControlName="partId" [options]="spareParts" optionLabel="label" optionValue="value" filter="true" placeholder="Select Spare Part"> </p-select>
+            </div>
+            <div class="sp-field-group sp-qty">
+                <label class="sp-label">Qty</label>
+                <p-inputNumber styleClass="qty-input" formControlName="qty" [showButtons]="true" buttonLayout="horizontal" [min]="1"> </p-inputNumber>
+            </div>
+            @if (sparePartsArray.length > 1) {
+            <button pButton icon="pi pi-trash" severity="danger" (click)="removeSparePart(i)"></button>
+            }
+        </div>
+        }
+        <button pButton label="Add Spare Part" icon="pi pi-plus" class="mt-2" (click)="addSparePart()"></button>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex justify-end gap-2 mt-4">
+        <button pButton label="{{updatemode ? 'Update' : 'Save'}}" icon="pi pi-check" class="sp-save-btn" (click)="save()"></button>
+        <button pButton label="Clear" icon="pi pi-times" severity="secondary" (click)="clear()"></button>
+    </div>
+</form>

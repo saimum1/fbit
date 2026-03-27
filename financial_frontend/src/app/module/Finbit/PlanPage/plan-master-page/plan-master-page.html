@@ -1,0 +1,45 @@
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║           PLAN MASTER PAGE                          ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+
+<div class="bg-white border border-gray-300 shadow-sm rounded-sm overflow-hidden w-full">
+
+  <!-- ── Tab Bar ─────────────────────────────────────────── -->
+ <div class="flex items-end gap-1 px-2 pt-1.5 ">
+
+    <button
+      *ngFor="let tab of tabs"
+      (click)="selectTab(tab.key)"
+      [ngClass]="activeTab === tab.key
+        ? 'relative px-4 py-1.5 text-xs font-semibold text-white bg-[#3e3d3e]  rounded-t-[5px] whitespace-nowrap focus:outline-none border border-b-0  border-[#05f82d]  shadow-[0_0_2px_#05f82d] -mb-px z-10'
+        : 'relative px-4 py-1.5 text-xs text-gray bg-white rounded-t-[5px] whitespace-nowrap hover:bg-[#4a494a] hover:text-white transition-colors focus:outline-none border '"
+      style="min-width: 110px; text-align: center;cursor: pointer;">
+      {{ tab.label }}
+    </button>
+
+    <div class="flex-1"></div>
+
+  </div>
+
+  <!-- ── Tab Content ─────────────────────────────────────── -->
+  <div class="bg-white">
+
+    <!-- Plan Information Tab -->
+    <div *ngIf="activeTab === 'info'">
+      <app-plan-information-page
+       >
+      </app-plan-information-page>
+    </div>
+
+    <!-- Plan Calendar Tab -->
+    <div *ngIf="activeTab === 'calendar'" class="px-5 py-6 text-sm text-gray-500">
+      <!-- <app-plan-calendar [plan]="plan"></app-plan-calendar> -->
+    </div>
+
+    <!-- Reference Data Tab -->
+    <div *ngIf="activeTab === 'reference'" class="px-5 py-6 text-sm text-gray-500">
+      <!-- <app-reference-data [plan]="plan"></app-reference-data> -->
+    </div>
+
+  </div>
+</div>

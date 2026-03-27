@@ -1,0 +1,25 @@
+   {
+                path: 'app-machine-complain',
+                loadComponent: () => import('@/module/MachineMaintenance/machine-complain/machine-complain').then((c) => c.MachineComplain),
+                data: {breadcrumb: `Machine Complain`}
+            },
+            {
+                path: 'fixedmachine',
+                loadComponent: () => import('@/module/MachineMaintenance/fixed-machine/fixed-machine').then((c) => c.FixedMachine),
+                data: {breadcrumb: `Fixed Machine`}
+            },
+            {
+                path: 'sprequeststatus',
+                loadComponent: () => import('@/module/MachineMaintenance/sp-request-status/sp-request-status').then((c) => c.SpRequestStatusComponent),
+                data: {breadcrumb: `SP Request Status`}
+            },
+            {
+                path: 'waitingmachine',
+                loadComponent: () => import('@/module/MachineMaintenance/waiting-machine/waiting-machine').then((c) => c.WaitingMachine),
+                data: {breadcrumb: `Waiting Machine`}
+            },
+            {
+                path: 'inprogressmachine',
+                loadComponent: () => import('@/module/MachineMaintenance/inprogress-machine/inprogress-machine').then((c) => c.inprogressMachine),
+                data: {breadcrumb: `In-progress Machine`}
+            },

@@ -1,0 +1,52 @@
+.waiting-list-container {
+  padding: 20px;
+}
+
+.machine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.machine-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: #ccc;
+  }
+}
+
+.machine-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.machine-name {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.machine-label {
+  font-weight: 600;
+  color: #666;
+  margin-right: 0.5rem;
+}
+
+.machine-value {
+  color: #333;
+}
+
+.status-badge {
+  font-weight: bold;
+  color: #d95f5f; // Red for Waiting
+}

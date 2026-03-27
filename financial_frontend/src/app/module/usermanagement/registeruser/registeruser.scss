@@ -1,0 +1,47 @@
+.register-container {
+  padding: 10px;
+}
+
+.register-card {
+  padding: 25px 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.register-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* Adjust all inputs & password field */
+input[pInputText],
+p-password .p-password-input,
+p-password input {
+  width: 100%;
+  padding: 12px;        /* Increase height */
+  font-size: 1rem;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 8px !important;
+  font-size: 1.05rem;
+}

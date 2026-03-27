@@ -1,0 +1,36 @@
+<p-fieldset legend="Missing/Extra List" [toggleable]="true">
+  <div class="max-h-75 overflow-y-auto overflow-x-hidden">
+    <table class="table-fixed w-full border-collapse border border-gray-300 text-sm">
+      <thead class="sticky top-0 bg-white z-10">
+        <tr>
+          <th class="border px-2 py-1 w-3/12">Main Cat</th>
+          <th class="border px-2 py-1 w-3/12">Sub Cat</th>
+          <th class="border py-1 w-1/12">Color</th>
+          <th class="border px-2 py-1 w-1/12">Qty</th>
+          <th class="border px-2 py-1 w-2/12">Remarks</th>
+          <th class="border py-1 w-1/12">Del</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (row of TableData; track row; let i = $index) {
+          <tr
+                    [ngClass]="{
+                                'bg-red-100': row.type === 'missing',
+                                'bg-yellow-100': row.type !== 'missing'
+                                }"
+            >
+            <td class="border px-2 py-1 break-words">{{ row.MainCatName }}</td>
+            <td class="border px-2 py-1 break-words">{{ row.SubCatName }}</td>
+            <td class="border px-2 py-1 break-words">{{ row.color }}</td>
+            <td class="border px-2 py-1 text-center">{{ row.qty }}</td>
+            <td class="border px-2 py-1 break-words">{{ row.remarks }}</td>
+            <td class="border px-1 py-1">
+              <p-button icon="pi pi-trash" severity="danger" rounded size="small" styleClass="p-button-icon-only" (onClick)="RemoveItem(i)"></p-button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</p-fieldset>

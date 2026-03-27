@@ -1,0 +1,179 @@
+<p-toast></p-toast>
+<p-confirmDialog appendTo="body"></p-confirmDialog>
+
+<div class="card">
+
+  <p-table
+    #dt
+    [value]="machines"
+    [loading]="loading"
+    [paginator]="true"
+    [rows]="10"
+    styleClass="p-datatable-sm"
+    [showCurrentPageReport]="true"
+    responsiveLayout="scroll"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+    [rowsPerPageOptions]="[10, 25, 50]"
+    [globalFilterFields]="[
+      'machineCode',
+      'zoneId',
+      'gauge',
+      'internalSlNo',
+      'brand',
+      'origin',
+      'model',
+      'machineKey',
+      'purchaseDate',
+      'status',
+      'isActive'
+    ]"
+  >
+    <ng-template #caption>
+      <div class="flex flex-wrap gap-2 items-center justify-between mb-3">
+        <p-icon-field class="w-full sm:w-80">
+          <p-inputicon class="pi pi-search"></p-inputicon>
+          <input
+            pInputText
+            type="text"
+            (input)="onGlobalFilter(dt, $event)"
+            placeholder="Search machine..."
+            class="w-full"
+          />
+        </p-icon-field>
+
+        <button pButton icon="pi pi-plus" label="New Machine" (click)="openCreate()"></button>
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Sl</th>
+        <th>Machine Code</th>
+        <th>Zone</th>
+        <th>Gauge</th>
+        <th>Sl No</th>
+        <th>Brand</th>
+        <th>Origin</th>
+        <th>Model</th>
+        <th>Key</th>
+        <th>Purchase Date</th>
+        <th>Status</th>
+        <th>Status Active</th>
+        <th class="text-center" style="width:120px">Action</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-machine let-i="rowIndex">
+      <tr>
+        <td>{{ i + 1 }}</td>
+        <td>{{ machine.machineCode }}</td>
+        <td>{{ machine.zoneId }}</td>
+        <td>{{ machine.gauge }}</td>
+        <td>{{ machine.internalSlNo }}</td>
+        <td>{{ machine.brand }}</td>
+        <td>{{ machine.origin }}</td>
+        <td>{{ machine.model }}</td>
+        <td>{{ machine.machineKey }}</td>
+        <td>{{ machine.purchaseDate  }}</td>
+        <td>{{ machine.status }}</td>
+        <td>
+          <span
+            class="font-semibold"
+            [class.text-green-600]="machine.isActive"
+            [class.text-red-600]="!machine.isActive"
+          >
+            {{ machine.isActive ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+        <td class="text-center">
+          <i class="pi pi-pencil text-blue-600 cursor-pointer mr-3" pTooltip="Edit" (click)="openEdit(machine)"></i>
+          <i class="pi pi-trash text-red-600 cursor-pointer" pTooltip="Delete" (click)="confirmDelete(machine)"></i>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-dialog
+  [(visible)]="showDialog"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '95%', maxWidth: '600px' }"
+  header="{{ editingId ? 'Edit Machine' : 'Create Machine' }}"
+>
+
+  <form [formGroup]="machineForm" class="flex flex-col gap-3 w-full">
+
+    <!-- Zone Dropdown -->
+    <div class="field">
+      <label>Zone <span class="text-red-500">*</span></label>
+      <p-select
+        [disabled]="isDisabled"
+        formControlName="zoneId"
+        name="zoneId"
+        [options]="zoneOptions"
+        placeholder="Select Zone"
+        [filter]="true"
+      ></p-select>
+    </div>
+
+    <!-- Machine Code -->
+    <div class="field">
+      <label>Machine Code <span class="text-red-500">*</span></label>
+      <input pInputText formControlName="machineCode" name="machineCode" placeholder="Enter machine code" />
+    </div>
+
+    <div class="field">
+      <label>Gauge</label>
+      <input pInputText formControlName="gauge" name="gauge" placeholder="Enter gauge" />
+    </div>
+
+    <div class="field">
+      <label>Internal Sl No</label>
+      <input pInputText formControlName="internalSlNo" type="number" name="internalSlNo" placeholder="Enter internal serial" />
+    </div>
+
+    <div class="field">
+      <label>Brand</label>
+      <input pInputText formControlName="brand" name="brand" placeholder="Enter brand" />
+    </div>
+
+    <div class="field">
+      <label>Origin</label>
+      <input pInputText formControlName="origin" name="origin" placeholder="Enter origin" />
+    </div>
+
+    <div class="field">
+      <label>Model</label>
+      <input pInputText formControlName="model" name="model" placeholder="Enter model" />
+    </div>
+
+    <div class="field">
+      <label>Machine Key</label>
+      <input pInputText formControlName="machineKey" name="machineKey" placeholder="Enter machine key" />
+    </div>
+
+    <div class="field">
+      <label>Purchase Date</label>
+      <!-- <p-calendar formControlName="purchaseDate" dateFormat="yy-mm-dd"></p-calendar> -->
+       <input type="datetime-local"  formControlName="purchaseDate" name="purchaseDate" class="p-inputtext p-component w-full">
+    </div>
+
+    <div class="field">
+      <label>Status <span class="text-red-500">*</span></label>
+      <input pInputText formControlName="status" name="status" placeholder="Enter status" />
+    </div>
+
+    <div class="field-checkbox flex items-center">
+      <p-checkbox binary="true" formControlName="isActive" name="isActive"></p-checkbox>
+      <label class="ml-2">Active</label>
+    </div>
+
+    <div class="flex justify-end gap-2 mt-2">
+      <button pButton type="button" label="Cancel" class="p-button-text" icon="pi pi-times" (click)="closeDialog()"></button>
+      <button pButton type="button" label="{{ editingId ? 'Update' : 'Save' }}" icon="pi pi-check" [disabled]="machineForm.invalid" (click)="save()"></button>
+    </div>
+
+  </form>
+</p-dialog>

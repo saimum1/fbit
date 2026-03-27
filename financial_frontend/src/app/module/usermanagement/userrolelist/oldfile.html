@@ -1,0 +1,67 @@
+<div class="flex flex-col gap-6">
+  <div class="flex justify-end items-center flex-wrap gap-4">
+    <button pButton pRipple label="Create New Role" icon="pi pi-plus" (click)="openRolePopup()"></button>
+  </div>
+
+  <!-- Modal for Creating/Editing Role -->
+  <p-dialog header="{{selectedRole ? 'Update Role' : 'Create Role'}}"
+    [(visible)]="showRolePopup" [modal]="true" [style]="{ width: '90vw', height: '90vh' }" [closable]="true"   (onHide)="closePopup()">
+    <app-createrole
+      (onSaved)="reloadRoles()"
+      (onClose)="closePopup()"
+      [selectedRole]="selectedRole">
+    </app-createrole>
+  </p-dialog>
+
+  <!-- Roles Table -->
+  <div class="relative overflow-x-auto shadow-md rounded-lg">
+    <table class="min-w-full ">
+      <thead class=" border-b border-gray-200">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider">Role ID</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider">Role Name</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider">Short Name</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider">Description</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider">Created At</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-700 uppercase tracking-wider">Actions</th>
+        </tr>
+      </thead>
+      <tbody class=" divide-y divide-gray-200">
+        @if (roles.length > 0) {
+          @for (role of roles; track role) {
+            <tr >
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ role.id }}</td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ role.roleName }}</td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ role.shortName }}</td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ role.description }}</td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-900">{{ role.createdAt | date:'medium' }}</td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                <select (change)="onAction($event, role)"
+                  class="block w-full px-3 text-black bg-white py-1.5 text-sm border border-gray-300 rounded-md bg-white shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                  <option value="" selected disabled>Actions</option>
+                  <option value="edit">Edit</option>
+                  <option value="delete">Delete</option>
+                </select>
+              </td>
+            </tr>
+          }
+        } @else {
+          <tbody>
+            <tr>
+              @if (showLoader) {
+                <app-csloader></app-csloader>
+              }
+              <td colspan="5" class="px-6 py-4 text-center text-sm text-500">
+                {{showLoader ? '' : 'No roles available.'}}
+              </td>
+            </tr>
+          </tbody>
+        }
+      </tbody>
+    </table>
+
+  </div>
+</div>
+
+<p-confirmDialog appendTo="body"></p-confirmDialog>
+<p-toast appendTo="body"></p-toast>

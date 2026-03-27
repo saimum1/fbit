@@ -1,0 +1,33 @@
+<div class="grid grid-cols-12 gap-2">
+  <div class="col-span-12 flex justify-end">
+    <button pButton pRipple label="Search Style" icon="pi pi-search" (click)="ShowStyleSearchModal()"></button>
+  </div>
+
+  <div class="col-span-4">
+    <app-style-info #styleInfoComp [OCBID]="selectedOcbId" (PhysicalRemrks)="OnPhysicalRemarks($event)"></app-style-info>
+  </div>
+  <div class="col-span-3">
+    <app-missing-and-extra (AddedItem)="onItemAdd($event)"></app-missing-and-extra>
+
+    <div class="mt-3 flex justify-end">
+      <button class="px-4 py-2 rounded text-white flex items-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed" [disabled]="isSubmitting" (click)="submit()">
+        @if (!isSubmitting) {
+          Submit
+        } @else {
+          <span class="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full"></span>
+          Submit
+        }
+
+      </button>
+    </div>
+  </div>
+  <div class="col-span-5">
+    <app-missing-and-extra-list #tableComp (TableDataEmit)="onTableData($event)" [ReceivedItem]="receivedItems"></app-missing-and-extra-list>
+  </div>
+</div>
+<div class="col-span-12 mt-5">
+  <app-info [OCBID]="selectedOcbId" #infoComp></app-info>
+</div>
+<p-dialog header="Search Styles" [(visible)]="displayStyleSearchModal" [modal]="true" [style]="{ width: '80vw' }" (onHide)="displayStyleSearchModal = false">
+  <app-style-search (StyleSelected)="onStyleSelected($event)"></app-style-search>
+</p-dialog>
